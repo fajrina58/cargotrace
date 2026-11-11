@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Enums;
+
+enum ExceptionType: string
+{
+    case CUSTOMS_HOLD = 'CUSTOMS_HOLD';
+    case WEATHER_DELAY = 'WEATHER_DELAY';
+    case PORT_CONGESTION = 'PORT_CONGESTION';
+    case DAMAGED = 'DAMAGED';
+    case MISROUTED = 'MISROUTED';
+    case DOCUMENTATION_ISSUE = 'DOCUMENTATION_ISSUE';
+
+    /**
+     * Get all enum string values.
+     *
+     * @return array<string>
+     */
+    public static function values(): array
+    {
+        return array_column(self::cases(), 'value');
+    }
+}
