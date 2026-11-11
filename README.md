@@ -1,59 +1,179 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CargoTrace — Global Shipment Visibility & Tracking Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
+[![Tests](https://img.shields.io/badge/PHPUnit-38%20Passed-brightgreen.svg)]()
+[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
-## About Laravel
+> **Antigravity Final Project (UAS) — Web Programming 2**  
+> Build a software portfolio project—not just a CRUD website.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 1. Project Overview
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+**CargoTrace** is a global shipment visibility and tracking platform tailored for logistics operators and shipping customers. The platform addresses fragmented shipment data, poor real-time milestone visibility, untracked logistics exceptions, and lack of deterministic delay calculations.
 
-## Learning Laravel
+### Key Capabilities
+- **Shipment Lifecycle State Machine:** Strict status transitions (`CREATED` &rarr; `BOOKED` &rarr; `PICKED_UP` &rarr; `IN_TRANSIT` &rarr; `DELIVERED`). Terminal status `DELIVERED` cannot transition backwards.
+- **Append-Only Tracking Event Stream:** Chronological, immutable checkpoint tracking with geographic coordinates (`DECIMAL(10, 7)`) and exception flags.
+- **Deterministic ETA & Delay Engine:** Clear delay calculation comparing estimated arrival (ETA) against initial expected arrival. Configurable delay thresholds per evaluation group (e.g. Group A: 12h, Group B: 18h, Group C: 24h) with severity classifications (`NONE`, `LOW`, `MEDIUM`, `HIGH`).
+- **Operational Exception Management:** End-to-end resolution tracking across 6 required incident types (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`).
+- **Role-Based Access Control (RBAC):** Server-side authorization enforcing strict boundaries across **Administrator**, **Logistics Operator**, and **Customer** roles for both Web UI and REST API.
+- **Dual Authentication Layer:** Web session auth (Laravel Breeze Blade) and stateless Bearer token auth (Laravel Sanctum).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 2. Tech Stack
 
-## Laravel Sponsors
+- **Backend Framework:** [Laravel 12](https://laravel.com)
+- **Runtime:** PHP 8.2.12
+- **Database:** MySQL 8.x (XAMPP environment) / SQLite (in-memory test suite)
+- **Frontend & UI:** Blade Templates, [Tailwind CSS](https://tailwindcss.com), [Vite](https://vitejs.dev), Vanilla JavaScript
+- **API Security:** [Laravel Sanctum](https://laravel.com/docs/sanctum)
+- **Automated Testing:** [PHPUnit 11](https://phpunit.de)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## 3. Project Documentation
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Comprehensive technical specifications are available in the [`docs/`](file:///c:/xampp/htdocs/cargotrace/docs) directory:
+- [docs/brief.md](file:///c:/xampp/htdocs/cargotrace/docs/brief.md) &mdash; Lecturer's 25-slide project brief specification.
+- [docs/ERD.md](file:///c:/xampp/htdocs/cargotrace/docs/ERD.md) &mdash; Complete database design, data dictionary for 11 tables, and constraint mapping.
+- [docs/erd.mmd](file:///c:/xampp/htdocs/cargotrace/docs/erd.mmd) &mdash; Raw Mermaid ER diagram source.
+- [docs/architecture.md](file:///c:/xampp/htdocs/cargotrace/docs/architecture.md) &mdash; Multi-tier service layer architecture and external API strategy.
+- [docs/use-cases.md](file:///c:/xampp/htdocs/cargotrace/docs/use-cases.md) &mdash; Detailed use cases and RBAC permission matrix.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 4. Getting Started & Installation
 
-## Code of Conduct
+### Prerequisites
+- PHP >= 8.2.0 (with `pdo_mysql`, `pdo_sqlite`, `curl`, `mbstring`, `openssl` extensions enabled)
+- Composer >= 2.x
+- Node.js >= 18.x and npm
+- MySQL (e.g. XAMPP MySQL service running on port 3306)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Step-by-Step Setup
 
-## Security Vulnerabilities
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-repo/cargotrace.git
+   cd cargotrace
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+2. **Install PHP dependencies:**
+   ```bash
+   composer install
+   ```
 
-## License
+3. **Configure Environment File:**
+   ```bash
+   copy .env.example .env
+   ```
+   Open `.env` and verify database credentials:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=cargotrace
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+4. **Generate Application Key:**
+   ```bash
+   php artisan key:generate
+   ```
+
+5. **Run Migrations & Database Seeder:**
+   Make sure the `cargotrace` database exists in MySQL, then run:
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+6. **Build Frontend Assets:**
+   ```bash
+   npm install
+   npm run build
+   ```
+
+7. **Start the Development Server:**
+   ```bash
+   php artisan serve
+   ```
+   Access the application at [http://localhost:8000](http://localhost:8000).
+
+---
+
+## 5. Seeded Demo Accounts
+
+The database seeder pre-populates the following accounts for evaluation and code ownership interviews:
+
+| Role | Name | Email | Password | Allowed Access |
+| :--- | :--- | :--- | :--- | :--- |
+| **Administrator** | System Administrator | `admin@cargotrace.com` | `password` | Global Access, Users, Master Data, Audit Logs |
+| **Logistics Operator** | Logistics Operator | `operator@cargotrace.com` | `password` | Shipments, Tracking Checkpoints, Exceptions |
+| **Customer** | Budi Santoso | `customer@cargotrace.com` | `password` | Scoped to own shipments, Timeline, Route Map |
+| **Customer** | Siti Rahma | `customer2@cargotrace.com` | `password` | Scoped to own shipments |
+
+*Note: All passwords are securely hashed using Bcrypt.*
+
+---
+
+## 6. Running Automated Tests
+
+CargoTrace includes a test suite covering authentication, role middleware verification, and REST API contract behavior. Tests run using in-memory SQLite for speed and isolation:
+
+```bash
+php artisan test
+```
+
+### Test Suite Summary
+- **Unit & Feature Tests:** 38 tests, 109 assertions (100% passing).
+- **Coverage Areas:**
+  - Valid and invalid web login workflows
+  - Role-based redirection and access control
+  - Server-side role middleware blocking unauthorized access (`403 Forbidden`)
+  - REST API Registration (`201 Created`, strictly auto-assigning `CUSTOMER` role)
+  - REST API Login (`200 OK` with Sanctum Bearer token) and Invalid Login (`401 Unauthorized`)
+  - Protected API routes (`401 Unauthorized` without token)
+  - Token Revocation (`/api/logout`)
+
+---
+
+## 7. REST API Endpoints (Milestone P8)
+
+All API responses follow a consistent JSON envelope:
+
+### Authentication Endpoints
+- `POST /api/register` &mdash; Register customer user.
+- `POST /api/login` &mdash; Authenticate and obtain Sanctum API token.
+- `POST /api/logout` &mdash; Revoke API token (requires `Bearer <token>`).
+- `GET /api/user` &mdash; Retrieve authenticated user profile (requires `Bearer <token>`).
+
+Example Login Response (`200 OK`):
+```json
+{
+  "success": true,
+  "message": "Login successful.",
+  "data": {
+    "user": {
+      "id": 1,
+      "name": "System Administrator",
+      "email": "admin@cargotrace.com",
+      "role": "ADMIN",
+      "phone": "+62-811-0000-001"
+    },
+    "token": "1|abc12345...",
+    "token_type": "Bearer"
+  }
+}
+```
+
+---
+
+## 8. License & Attribution
+
+- Built as an academic portfolio project for Web Programming 2 (UAS).
+- Framework and third-party libraries: Laravel (MIT), Tailwind CSS (MIT), Laravel Sanctum (MIT), PHPUnit (BSD-3-Clause).
