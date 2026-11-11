@@ -60,3 +60,4 @@ class DelaySetting extends Model
         );
     }
 }
+

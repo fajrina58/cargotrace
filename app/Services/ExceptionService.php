@@ -54,3 +54,4 @@ class ExceptionService
         return $exception;
     }
 }
+

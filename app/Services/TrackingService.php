@@ -47,3 +47,4 @@ class TrackingService
         return $shipment->trackingEvents()->orderBy('event_time', 'asc')->get();
     }
 }
+

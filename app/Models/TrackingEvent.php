@@ -73,3 +73,4 @@ class TrackingEvent extends Model
         return $this->hasMany(ShipmentException::class, 'tracking_event_id');
     }
 }
+

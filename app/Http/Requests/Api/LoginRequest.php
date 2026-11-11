@@ -44,3 +44,4 @@ class LoginRequest extends FormRequest
         throw new HttpResponseException($response);
     }
 }
+
