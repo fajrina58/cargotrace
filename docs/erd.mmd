@@ -1,0 +1,182 @@
+erDiagram
+    USERS ||--o{ SHIPMENTS : "places/owns (customer_id)"
+    CARRIERS ||--o{ SHIPMENTS : "transports (carrier_id)"
+    LOCATIONS ||--o{ SHIPMENTS : "originates from (origin_id)"
+    LOCATIONS ||--o{ SHIPMENTS : "delivers to (destination_id)"
+    DELAY_SETTINGS ||--o{ SHIPMENTS : "applies rule (delay_setting_id)"
+    SHIPMENTS ||--o{ SHIPMENT_ITEMS : "contains"
+    SHIPMENTS ||--o{ TRACKING_EVENTS : "logs progress"
+    LOCATIONS |o--o{ TRACKING_EVENTS : "occurs at (location_id)"
+    USERS ||--o{ TRACKING_EVENTS : "logged by (created_by)"
+    SHIPMENTS ||--o{ SHIPMENT_EXCEPTIONS : "incurs"
+    TRACKING_EVENTS |o--o{ SHIPMENT_EXCEPTIONS : "reported via (tracking_event_id)"
+    USERS |o--o{ SHIPMENT_EXCEPTIONS : "resolved by (resolved_by)"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    SHIPMENTS |o--o{ NOTIFICATIONS : "relates to (shipment_id)"
+    USERS |o--o{ AUDIT_LOGS : "performed by (user_id)"
+    USERS ||--o{ PERSONAL_ACCESS_TOKENS : "authenticates"
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        string role "ADMIN, OPERATOR, CUSTOMER"
+        string phone
+        string remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PERSONAL_ACCESS_TOKENS {
+        bigint id PK
+        string tokenable_type
+        bigint tokenable_id
+        string name
+        string token UK
+        text abilities
+        timestamp last_used_at
+        timestamp expires_at
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    CARRIERS {
+        bigint id PK
+        string name
+        string code UK
+        string service_type "SEA_FREIGHT, AIR_FREIGHT, LAND_TRANSPORT, MULTIMODAL"
+        string contact_email
+        string contact_phone
+        string website
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    LOCATIONS {
+        bigint id PK
+        string name
+        string code UK
+        string type "PORT, AIRPORT, WAREHOUSE, HUB, TERMINAL"
+        string address
+        string city
+        string country
+        string country_code
+        decimal latitude "DECIMAL(10,7)"
+        decimal longitude "DECIMAL(10,7)"
+        boolean is_active
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    DELAY_SETTINGS {
+        bigint id PK
+        string group_name UK "Group A (12h), Group B (18h), Group C (24h)"
+        int delay_threshold_hours "Threshold delay utama kelompok (12/18/24)"
+        decimal low_threshold_hours "Batas jam severity LOW (0-6 jam)"
+        decimal medium_threshold_hours "Batas jam severity MEDIUM (6-24 jam)"
+        boolean is_active
+        string description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SHIPMENTS {
+        bigint id PK
+        string shipment_number UK "Nomor unik pelacakan (CTG-XXXX)"
+        bigint customer_id FK "Relasi ke USERS (role Customer)"
+        bigint carrier_id FK "Relasi ke CARRIERS"
+        bigint origin_id FK "Relasi ke LOCATIONS (origin)"
+        bigint destination_id FK "Relasi ke LOCATIONS (destination)"
+        bigint delay_setting_id FK "Aturan delay kelompok yang dipakai"
+        string cargo_type "Jenis muatan logistik"
+        decimal total_weight "Total berat (kg)"
+        decimal total_volume "Total volume (cbm)"
+        datetime expected_departure "Jadwal rencana keberangkatan"
+        datetime expected_arrival "Jadwal rencana tiba (dasar delay)"
+        datetime estimated_arrival "ETA terkini dari operator/perjalanan"
+        datetime actual_departure "Waktu aktual keberangkatan"
+        datetime actual_arrival "Waktu aktual tiba di tujuan"
+        string current_status "CREATED, BOOKED, PICKED_UP, IN_TRANSIT, DELIVERED"
+        boolean is_delayed "Status keterlambatan (ETA > expected_arrival)"
+        int delay_duration_minutes "Durasi keterlambatan dalam menit"
+        string delay_severity "NONE, LOW, MEDIUM, HIGH"
+        text delay_reason "Alasan keterlambatan & nilai pembanding"
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at "Soft deletes hanya di shipments"
+    }
+
+    SHIPMENT_ITEMS {
+        bigint id PK
+        bigint shipment_id FK "Relasi ke SHIPMENTS"
+        string item_name "Nama barang"
+        string sku "Kode barang / Stock Keeping Unit"
+        int quantity "Jumlah unit"
+        decimal weight "Berat per unit atau total item (kg)"
+        decimal volume "Volume item (cbm)"
+        string hs_code "Harmonized System Code untuk kepabeanan"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TRACKING_EVENTS {
+        bigint id PK
+        bigint shipment_id FK "Relasi ke SHIPMENTS"
+        bigint location_id FK "Relasi opsional ke LOCATIONS"
+        string event_type "Status atau tipe checkpoint event"
+        string status "Status shipment saat event terjadi"
+        string location_name "Nama lokasi teks kejadian"
+        decimal latitude "DECIMAL(10,7)"
+        decimal longitude "DECIMAL(10,7)"
+        datetime event_time "Timestamp aktual kejadian (kronologis)"
+        text description "Keterangan detail checkpoint"
+        boolean is_exception "Penanda apakah event merupakan exception"
+        bigint created_by FK "Relasi ke USERS (operator pembuat event)"
+        timestamp created_at "Append-only: tanpa updated_at"
+    }
+
+    SHIPMENT_EXCEPTIONS {
+        bigint id PK
+        bigint shipment_id FK "Relasi ke SHIPMENTS"
+        bigint tracking_event_id FK "Relasi opsional ke TRACKING_EVENTS"
+        string exception_type "CUSTOMS_HOLD, WEATHER_DELAY, PORT_CONGESTION, DAMAGED, MISROUTED, DOCUMENTATION_ISSUE"
+        string severity "LOW, MEDIUM, HIGH"
+        string status "OPEN, INVESTIGATING, RESOLVED"
+        string title "Judul ringkas kendala"
+        text description "Detail kronologi kendala"
+        datetime detected_at "Waktu gangguan terdeteksi"
+        datetime resolved_at "Waktu gangguan berhasil diselesaikan"
+        bigint resolved_by FK "Relasi opsional ke USERS yang menyelesaikan"
+        text resolution_notes "Catatan penyelesaian exception"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    NOTIFICATIONS {
+        bigint id PK
+        bigint user_id FK "Relasi ke USERS penerima notifikasi"
+        bigint shipment_id FK "Relasi opsional ke SHIPMENTS terkait"
+        string type "Jenis notifikasi sistem/operasional"
+        string title "Judul notifikasi"
+        text message "Pesan lengkap notifikasi"
+        boolean is_read "Status telah dibaca"
+        datetime read_at "Waktu notifikasi dibaca"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    AUDIT_LOGS {
+        bigint id PK
+        bigint user_id FK "Relasi opsional ke USERS (aktor)"
+        string action "Jenis aksi: CREATE, UPDATE, DELETE, STATUS_TRANSITION, dll"
+        string auditable_type "Nama entitas model (misal App\\Models\\Shipment)"
+        bigint auditable_id "ID entitas yang dimodifikasi"
+        json old_values "State sebelum perubahan (JSON)"
+        json new_values "State sesudah perubahan (JSON)"
+        string ip_address "Alamat IP pengguna/klien"
+        text user_agent "Header browser/klien"
+        timestamp created_at "Waktu audit tercatat"
+    }
+
