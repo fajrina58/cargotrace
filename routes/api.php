@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarrierApiController;
+use App\Http\Controllers\Api\DashboardApiController;
 use App\Http\Controllers\Api\ExceptionApiController;
 use App\Http\Controllers\Api\LocationApiController;
+use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\ShipmentApiController;
 use App\Http\Controllers\Api\TrackingApiController;
 use Illuminate\Support\Facades\Route;
@@ -42,6 +44,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/shipments/{shipment}/exceptions', [ExceptionApiController::class, 'index']);
     Route::post('/shipments/{shipment}/exceptions', [ExceptionApiController::class, 'store']);
     Route::patch('/exceptions/{exception}', [ExceptionApiController::class, 'update']);
+
+    // Dashboard Metrics (Slide 10)
+    Route::get('/dashboard/metrics', [DashboardApiController::class, 'metrics']);
+
+    // In-App Notifications (Slide 10)
+    Route::get('/notifications', [NotificationApiController::class, 'index']);
+    Route::patch('/notifications/{notification}/read', [NotificationApiController::class, 'markAsRead']);
+    Route::post('/notifications/mark-all-read', [NotificationApiController::class, 'markAllAsRead']);
 
     // Carriers (Slide 12: GET, POST)
     Route::get('/carriers', [CarrierApiController::class, 'index']);

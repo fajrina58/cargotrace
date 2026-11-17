@@ -29,6 +29,20 @@
                             {{ __('Locations') }}
                         </x-nav-link>
                     @endif
+
+                    <x-nav-link :href="route('notifications.index')" :active="request()->routeIs('notifications.*')">
+                        <span class="flex items-center gap-1.5">
+                            {{ __('Notifications') }}
+                            @php
+                                $unreadNav = Auth::user()->notifications()->where('is_read', false)->count();
+                            @endphp
+                            @if($unreadNav > 0)
+                                <span class="px-1.5 py-0.5 text-[10px] font-bold bg-red-600 text-white rounded-full">
+                                    {{ $unreadNav }}
+                                </span>
+                            @endif
+                        </span>
+                    </x-nav-link>
                 </div>
             </div>
 

@@ -303,9 +303,13 @@ class ShipmentService
             $query->where('customer_id', $user->id);
         }
 
-        // Search by shipment number
+        // Search by shipment number or cargo type (Slide 10)
         if (! empty($filters['search'])) {
-            $query->where('shipment_number', 'like', '%' . trim($filters['search']) . '%');
+            $search = trim($filters['search']);
+            $query->where(function ($q) use ($search) {
+                $q->where('shipment_number', 'like', "%{$search}%")
+                  ->orWhere('cargo_type', 'like', "%{$search}%");
+            });
         }
 
         // Filter by status
@@ -333,6 +337,19 @@ class ShipmentService
             $query->where('is_delayed', (bool) $filters['is_delayed']);
         }
 
-        return $query->orderBy('created_at', 'desc')->paginate($perPage);
+        // Date range filter on expected departure / arrival (Slide 10)
+        if (! empty($filters['date_from'])) {
+            $query->whereDate('expected_departure', '>=', $filters['date_from']);
+        }
+        if (! empty($filters['date_to'])) {
+            $query->whereDate('expected_departure', '<=', $filters['date_to']);
+        }
+
+        // Server-side sorting
+        $allowedSorts = ['created_at', 'expected_departure', 'expected_arrival', 'total_weight', 'total_volume'];
+        $sortBy = in_array($filters['sort_by'] ?? '', $allowedSorts, true) ? $filters['sort_by'] : 'created_at';
+        $sortDir = strtolower($filters['sort_dir'] ?? 'desc') === 'asc' ? 'asc' : 'desc';
+
+        return $query->orderBy($sortBy, $sortDir)->paginate($perPage);
     }
 }

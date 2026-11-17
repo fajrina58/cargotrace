@@ -2,7 +2,7 @@
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/PHPUnit-85%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-90%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
 > **Antigravity Final Project (UAS) — Web Programming 2**  
@@ -130,7 +130,7 @@ php artisan test
 ```
 
 ### Test Suite Summary
-- **Unit & Feature Tests:** 85 tests, 329 assertions (100% passing).
+- **Unit & Feature Tests:** 90 tests, 372 assertions (100% passing).
 - **Coverage Areas:**
   - Valid and invalid web login workflows
   - Role-based redirection and access control
@@ -160,10 +160,13 @@ php artisan test
   - Geocoding and reverse geocoding via OpenStreetMap / Nominatim with policy-compliant User-Agent
   - Interactive Leaflet.js route map plotting origin, chronological checkpoints, exception pins, destination, and polyline
   - REST API endpoints for GeoJSON route map data (`/api/shipments/{id}/map-data`) and live weather (`/api/shipments/{id}/weather`)
+  - Database-driven dashboard metrics calculation (total shipments, in-transit, delivered, delayed, open exceptions, on-time delivery rate, delay rate, exception rate, avg delay duration, status and carrier distributions)
+  - In-app notification center (listing, unread count badge, mark individual notification as read, mark all notifications as read, Web & API)
+  - Multi-filter shipment search (tracking number, cargo type, status, carrier, delay flag, date range `date_from`/`date_to`, sorting)
 
 ---
 
-## 7. REST API Endpoints (Milestones P8, P9, P10, P11 & P12)
+## 7. REST API Endpoints (Milestones P8, P9, P10, P11, P12 & P13)
 
 All API responses follow a consistent JSON envelope with standard HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`):
 
@@ -198,6 +201,12 @@ All API responses follow a consistent JSON envelope with standard HTTP status co
 - `POST /api/carriers` &mdash; Create new carrier (Admin only).
 - `GET /api/locations` &mdash; List logistics ports and hubs.
 - `POST /api/locations` &mdash; Create location with precision coordinates (Admin only).
+
+### 7.6. Analytics Dashboard & In-App Notifications (Slide 10 & Slide 11)
+- `GET /api/dashboard/metrics` &mdash; Scoped metrics, operational KPIs, status distribution, and carrier volume.
+- `GET /api/notifications` &mdash; User's notifications list with unread counter.
+- `PATCH /api/notifications/{id}/read` &mdash; Mark a specific notification as read.
+- `POST /api/notifications/mark-all-read` &mdash; Mark all user notifications as read.
 
 Example Login Response (`200 OK`):
 ```json

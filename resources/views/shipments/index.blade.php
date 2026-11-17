@@ -20,45 +20,78 @@
                 </div>
             @endif
 
-            <!-- Search & Filter Card -->
-            <div class="bg-white p-6 rounded-lg shadow-sm">
-                <form action="{{ route('shipments.index') }}" method="GET" class="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div>
-                        <label for="search" class="block text-xs font-medium text-gray-700">Shipment Number</label>
-                        <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="CTG-2026-..." class="mt-1 block w-full text-sm border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <!-- Search & Multi-Filter Card (Slide 10) -->
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                <form action="{{ route('shipments.index') }}" method="GET" class="space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label for="search" class="block text-xs font-semibold text-gray-700">Shipment # / Cargo Type</label>
+                            <input type="text" name="search" id="search" value="{{ request('search') }}" placeholder="CTG-2026-... or Electronics" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+
+                        <div>
+                            <label for="status" class="block text-xs font-semibold text-gray-700">Status</label>
+                            <select name="status" id="status" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">All Statuses</option>
+                                @foreach (App\Enums\ShipmentStatus::cases() as $statusCase)
+                                    <option value="{{ $statusCase->value }}" {{ request('status') === $statusCase->value ? 'selected' : '' }}>
+                                        {{ $statusCase->label() }} ({{ $statusCase->value }})
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="carrier_id" class="block text-xs font-semibold text-gray-700">Carrier</label>
+                            <select name="carrier_id" id="carrier_id" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">All Carriers</option>
+                                @foreach ($carriers as $carrier)
+                                    <option value="{{ $carrier->id }}" {{ request('carrier_id') == $carrier->id ? 'selected' : '' }}>
+                                        {{ $carrier->name }} ({{ $carrier->code }})
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="is_delayed" class="block text-xs font-semibold text-gray-700">Delay Status</label>
+                            <select name="is_delayed" id="is_delayed" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">All Schedules</option>
+                                <option value="1" {{ request('is_delayed') === '1' ? 'selected' : '' }}>Delayed Only</option>
+                                <option value="0" {{ request('is_delayed') === '0' ? 'selected' : '' }}>On Schedule Only</option>
+                            </select>
+                        </div>
                     </div>
 
-                    <div>
-                        <label for="status" class="block text-xs font-medium text-gray-700">Status</label>
-                        <select name="status" id="status" class="mt-1 block w-full text-sm border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                            <option value="">All Statuses</option>
-                            @foreach (App\Enums\ShipmentStatus::cases() as $statusCase)
-                                <option value="{{ $statusCase->value }}" {{ request('status') === $statusCase->value ? 'selected' : '' }}>
-                                    {{ $statusCase->value }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2 border-t border-gray-100">
+                        <div>
+                            <label for="date_from" class="block text-xs font-semibold text-gray-700">Departure From</label>
+                            <input type="date" name="date_from" id="date_from" value="{{ request('date_from') }}" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
 
-                    <div>
-                        <label for="carrier_id" class="block text-xs font-medium text-gray-700">Carrier</label>
-                        <select name="carrier_id" id="carrier_id" class="mt-1 block w-full text-sm border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
-                            <option value="">All Carriers</option>
-                            @foreach ($carriers as $carrier)
-                                <option value="{{ $carrier->id }}" {{ request('carrier_id') == $carrier->id ? 'selected' : '' }}>
-                                    {{ $carrier->name }} ({{ $carrier->code }})
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <div>
+                            <label for="date_to" class="block text-xs font-semibold text-gray-700">Departure To</label>
+                            <input type="date" name="date_to" id="date_to" value="{{ request('date_to') }}" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
 
-                    <div class="flex items-end gap-2">
-                        <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900">
-                            Filter
-                        </button>
-                        <a href="{{ route('shipments.index') }}" class="inline-flex justify-center items-center px-4 py-2 bg-gray-100 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-200">
-                            Reset
-                        </a>
+                        <div>
+                            <label for="sort_by" class="block text-xs font-semibold text-gray-700">Sort By</label>
+                            <select name="sort_by" id="sort_by" class="mt-1 block w-full text-xs border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="created_at" {{ request('sort_by') === 'created_at' ? 'selected' : '' }}>Registration Date</option>
+                                <option value="expected_departure" {{ request('sort_by') === 'expected_departure' ? 'selected' : '' }}>Expected Departure</option>
+                                <option value="expected_arrival" {{ request('sort_by') === 'expected_arrival' ? 'selected' : '' }}>Expected Arrival</option>
+                                <option value="total_weight" {{ request('sort_by') === 'total_weight' ? 'selected' : '' }}>Weight</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-end gap-2">
+                            <button type="submit" class="flex-1 inline-flex justify-center items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 shadow-sm transition">
+                                Apply Filter
+                            </button>
+                            <a href="{{ route('shipments.index') }}" class="inline-flex justify-center items-center px-3 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50 shadow-sm transition">
+                                Reset
+                            </a>
+                        </div>
                     </div>
                 </form>
             </div>
