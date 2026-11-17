@@ -10,7 +10,10 @@ use App\Policies\CarrierPolicy;
 use App\Policies\LocationPolicy;
 use App\Policies\ShipmentExceptionPolicy;
 use App\Policies\ShipmentPolicy;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -32,5 +35,14 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Location::class, LocationPolicy::class);
         Gate::policy(Shipment::class, ShipmentPolicy::class);
         Gate::policy(ShipmentException::class, ShipmentExceptionPolicy::class);
+
+        // Security Hardening: Rate Limiters (Milestone P14)
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('login', function (Request $request) {
+            return Limit::perMinute(5)->by($request->ip());
+        });
     }
 }

@@ -1,11 +1,15 @@
 <?php
 
 use App\Http\Middleware\CheckRole;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -17,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(SecurityHeaders::class);
+
         $middleware->alias([
             'role' => CheckRole::class,
         ]);
@@ -46,6 +52,35 @@ return Application::configure(basePath: dirname(__DIR__))
                     'success' => false,
                     'message' => 'Resource not found.',
                 ], 404);
+            }
+        });
+
+        $exceptions->render(function (ThrottleRequestsException $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Too many requests. Please slow down.',
+                ], 429);
+            }
+        });
+
+        $exceptions->render(function (Throwable $e, Request $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                // Pass through specific handled exception types
+                if ($e instanceof ValidationException
+                    || $e instanceof AuthenticationException
+                    || $e instanceof AccessDeniedHttpException
+                    || $e instanceof NotFoundHttpException
+                    || $e instanceof ThrottleRequestsException
+                    || $e instanceof HttpResponseException) {
+                    return null;
+                }
+
+                // Prevent stack trace leakage in API responses (Slide 13)
+                return response()->json([
+                    'success' => false,
+                    'message' => config('app.debug') ? $e->getMessage() : 'An unexpected server error occurred.',
+                ], 500);
             }
         });
     })->create();

@@ -16,12 +16,14 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Public Authentication Endpoints
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
+// Public Authentication Endpoints (Throttled for brute-force protection, Slide 16)
+Route::middleware('throttle:login')->group(function () {
+    Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/login', [AuthController::class, 'login']);
+});
 
-// Protected Endpoints (Requires Sanctum Token)
-Route::middleware('auth:sanctum')->group(function () {
+// Protected Endpoints (Requires Sanctum Token & Rate Limited, Slide 12 & 16)
+Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
 

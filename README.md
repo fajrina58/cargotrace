@@ -2,7 +2,7 @@
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/PHPUnit-90%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-99%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
 > **Antigravity Final Project (UAS) — Web Programming 2**  
@@ -130,7 +130,7 @@ php artisan test
 ```
 
 ### Test Suite Summary
-- **Unit & Feature Tests:** 90 tests, 372 assertions (100% passing).
+- **Unit & Feature Tests:** 99 tests, 422 assertions (100% passing).
 - **Coverage Areas:**
   - Valid and invalid web login workflows
   - Role-based redirection and access control
@@ -163,6 +163,13 @@ php artisan test
   - Database-driven dashboard metrics calculation (total shipments, in-transit, delivered, delayed, open exceptions, on-time delivery rate, delay rate, exception rate, avg delay duration, status and carrier distributions)
   - In-app notification center (listing, unread count badge, mark individual notification as read, mark all notifications as read, Web & API)
   - Multi-filter shipment search (tracking number, cargo type, status, carrier, delay flag, date range `date_from`/`date_to`, sorting)
+  - Security HTTP headers enforcement (`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `X-XSS-Protection: 1; mode=block`, `Referrer-Policy`, `Permissions-Policy`)
+  - API rate limiting and brute force protection (`429 Too Many Requests` on repeated login/register)
+  - Mass assignment protection strictly preventing privilege escalation to `ADMIN`
+  - Zero sensitive field leakage (`password` and `remember_token` hidden from all JSON responses)
+  - SQL injection immunity on search and filter parameters (parameterized Eloquent bindings)
+  - XSS payload escaping across all Blade views
+  - Standardized JSON error envelopes (401, 403, 404, 422, 429, 500) with complete absence of stack trace leakage (`trace`, `file`, `line`)
 
 ---
 
