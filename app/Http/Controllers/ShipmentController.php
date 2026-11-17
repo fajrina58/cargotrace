@@ -6,6 +6,7 @@ use App\Enums\ShipmentStatus;
 use App\Enums\UserRole;
 use App\Http\Requests\Shipment\StoreShipmentRequest;
 use App\Http\Requests\Shipment\TransitionStatusRequest;
+use App\Http\Requests\Shipment\UpdateEtaRequest;
 use App\Http\Requests\Shipment\UpdateShipmentRequest;
 use App\Http\Requests\Tracking\StoreTrackingEventRequest;
 use App\Models\Carrier;
@@ -13,6 +14,7 @@ use App\Models\DelaySetting;
 use App\Models\Location;
 use App\Models\Shipment;
 use App\Models\User;
+use App\Services\EtaService;
 use App\Services\ShipmentService;
 use App\Services\TrackingService;
 use Illuminate\Http\RedirectResponse;
@@ -73,13 +75,35 @@ class ShipmentController extends Controller
             'items',
             'trackingEvents.creator',
             'trackingEvents.location',
-            'exceptions',
+            'exceptions.resolver',
+            'exceptions.trackingEvent',
         ]);
 
         $locations = Location::where('is_active', true)->orderBy('name')->get();
+        $delaySettings = DelaySetting::all();
         $nextStatus = $shipment->current_status->nextStatus();
 
-        return view('shipments.show', compact('shipment', 'locations', 'nextStatus'));
+        return view('shipments.show', compact('shipment', 'locations', 'delaySettings', 'nextStatus'));
+    }
+
+    /**
+     * Update estimated arrival (ETA) and recalculate delay metrics deterministically (Slide 08).
+     */
+    public function updateEta(UpdateEtaRequest $request, Shipment $shipment, EtaService $etaService): RedirectResponse
+    {
+        Gate::authorize('updateEta', $shipment);
+
+        $validated = $request->validated();
+        $etaService->updateEta(
+            $shipment,
+            $validated['estimated_arrival'],
+            $request->user(),
+            $validated['reason'] ?? null,
+            $validated['delay_setting_id'] ?? null
+        );
+
+        return redirect()->route('shipments.show', $shipment)
+            ->with('success', 'Shipment ETA updated and delay status recalculated successfully.');
     }
 
     /**

@@ -2,7 +2,7 @@
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/PHPUnit-64%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-77%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
 > **Antigravity Final Project (UAS) — Web Programming 2**  
@@ -130,7 +130,7 @@ php artisan test
 ```
 
 ### Test Suite Summary
-- **Unit & Feature Tests:** 64 tests, 209 assertions (100% passing).
+- **Unit & Feature Tests:** 77 tests, 281 assertions (100% passing).
 - **Coverage Areas:**
   - Valid and invalid web login workflows
   - Role-based redirection and access control
@@ -149,12 +149,17 @@ php artisan test
   - Terminal state `DELIVERED` immutability (cannot modify delivered shipments)
   - Automatic `actual_departure` and `actual_arrival` timestamp generation
   - Append-only tracking checkpoint stream and timeline (`GET` and `POST /api/shipments/{id}/tracking`)
-  - Customer in-app notification dispatch on status changes and operational incident alerts
+  - Customer in-app notification dispatch on status changes, delay warnings, and operational incident alerts
   - Coordinate range validation (`latitude` between -90 and 90, `longitude` between -180 and 180)
+  - Deterministic ETA & delay calculation comparing dynamic ETA against baseline schedule
+  - Severity classification: `NONE`, `LOW` (0-6h), `MEDIUM` (6-24h), `HIGH` (>24h)
+  - Configurable threshold rule scenarios per group (Group A: 12h, Group B: 18h, Group C: 24h)
+  - Operational Exception reporting across all 6 mandatory incident types (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`)
+  - Full exception lifecycle management (`OPEN` -> `INVESTIGATING` -> `RESOLVED`) with mandatory resolution notes and resolver tracking
 
 ---
 
-## 7. REST API Endpoints (Milestones P8, P9 & P10)
+## 7. REST API Endpoints (Milestones P8, P9, P10 & P11)
 
 All API responses follow a consistent JSON envelope with standard HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`):
 
@@ -171,12 +176,18 @@ All API responses follow a consistent JSON envelope with standard HTTP status co
 - `PUT/PATCH /api/shipments/{id}` &mdash; Update shipment specifications (Operator/Admin).
 - `DELETE /api/shipments/{id}` &mdash; Soft delete shipment (Admin only).
 - `POST /api/shipments/{id}/transition` &mdash; Advance status through validated lifecycle (`CREATED` &rarr; `BOOKED` &rarr; `PICKED_UP` &rarr; `IN_TRANSIT` &rarr; `DELIVERED`) with operational notes (Operator/Admin).
+- `PATCH /api/shipments/{id}/eta` &mdash; Update dynamic ETA, recalculate deterministic delay duration and severity, and evaluate group threshold breaches (Operator/Admin).
 
 ### 7.3. Tracking Checkpoints & Timeline (Slide 07 & Slide 12)
 - `GET /api/shipments/{id}/tracking` &mdash; Chronological append-only tracking checkpoints and current geographic position (Customer sees own shipment; Operator/Admin sees all).
 - `POST /api/shipments/{id}/tracking` &mdash; Append a new in-transit tracking checkpoint with precision coordinates, notes, and optional exception flag (Operator/Admin).
 
-### 7.4. Related Master Resources (Slide 12)
+### 7.4. Operational Exceptions & Incidents (Slide 08 & Slide 12)
+- `GET /api/shipments/{id}/exceptions` &mdash; List operational exceptions for a shipment (Customer sees own shipment; Operator/Admin sees all).
+- `POST /api/shipments/{id}/exceptions` &mdash; Report a new incident across 6 exception types with severity and details (Operator/Admin).
+- `PATCH /api/exceptions/{id}` &mdash; Advance incident lifecycle (`OPEN` &rarr; `INVESTIGATING` &rarr; `RESOLVED` with resolution notes) (Operator/Admin).
+
+### 7.5. Related Master Resources (Slide 12)
 - `GET /api/carriers` &mdash; List active carriers.
 - `POST /api/carriers` &mdash; Create new carrier (Admin only).
 - `GET /api/locations` &mdash; List logistics ports and hubs.

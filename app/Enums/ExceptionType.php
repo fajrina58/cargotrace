@@ -20,5 +20,21 @@ enum ExceptionType: string
     {
         return array_column(self::cases(), 'value');
     }
+
+    /**
+     * Human-readable label for UI.
+     */
+    public function label(): string
+    {
+        return match ($this) {
+            self::CUSTOMS_HOLD => 'Customs Hold',
+            self::WEATHER_DELAY => 'Weather Delay',
+            self::PORT_CONGESTION => 'Port Congestion',
+            self::DAMAGED => 'Cargo Damaged',
+            self::MISROUTED => 'Misrouted Cargo',
+            self::DOCUMENTATION_ISSUE => 'Documentation Issue',
+        };
+    }
 }
+
 

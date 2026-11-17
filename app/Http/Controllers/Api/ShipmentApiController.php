@@ -6,8 +6,10 @@ use App\Enums\ShipmentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Shipment\StoreShipmentRequest;
 use App\Http\Requests\Shipment\TransitionStatusRequest;
+use App\Http\Requests\Shipment\UpdateEtaRequest;
 use App\Http\Requests\Shipment\UpdateShipmentRequest;
 use App\Models\Shipment;
+use App\Services\EtaService;
 use App\Services\ShipmentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -117,6 +119,29 @@ class ShipmentApiController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Shipment status transitioned to {$targetStatus->value} successfully.",
+            'data' => $updated,
+        ], 200);
+    }
+
+    /**
+     * Update shipment estimated arrival (ETA) and trigger deterministic delay calculation (Slide 08).
+     */
+    public function updateEta(UpdateEtaRequest $request, Shipment $shipment, EtaService $etaService): JsonResponse
+    {
+        Gate::authorize('updateEta', $shipment);
+
+        $validated = $request->validated();
+        $updated = $etaService->updateEta(
+            $shipment,
+            $validated['estimated_arrival'],
+            $request->user(),
+            $validated['reason'] ?? null,
+            $validated['delay_setting_id'] ?? null
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Shipment ETA updated and delay status evaluated successfully.',
             'data' => $updated,
         ], 200);
     }

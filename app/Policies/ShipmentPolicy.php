@@ -87,4 +87,28 @@ class ShipmentPolicy
 
         return true;
     }
+
+    /**
+     * Determine whether the user can update ETA and recalculate delay metrics.
+     */
+    public function updateEta(User $user, Shipment $shipment): bool
+    {
+        return ($user->isAdmin() || $user->isOperator()) && ! $shipment->trashed();
+    }
+
+    /**
+     * Determine whether the user can view exceptions for this shipment.
+     */
+    public function viewExceptions(User $user, Shipment $shipment): bool
+    {
+        return $this->view($user, $shipment);
+    }
+
+    /**
+     * Determine whether the user can report exceptions on this shipment.
+     */
+    public function reportException(User $user, Shipment $shipment): bool
+    {
+        return ($user->isAdmin() || $user->isOperator()) && ! $shipment->trashed();
+    }
 }

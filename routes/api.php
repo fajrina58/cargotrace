@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarrierApiController;
+use App\Http\Controllers\Api\ExceptionApiController;
 use App\Http\Controllers\Api\LocationApiController;
 use App\Http\Controllers\Api\ShipmentApiController;
 use App\Http\Controllers\Api\TrackingApiController;
@@ -29,10 +30,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::match(['put', 'patch'], '/shipments/{shipment}', [ShipmentApiController::class, 'update']);
     Route::delete('/shipments/{shipment}', [ShipmentApiController::class, 'destroy']);
     Route::post('/shipments/{shipment}/transition', [ShipmentApiController::class, 'transition']);
+    Route::patch('/shipments/{shipment}/eta', [ShipmentApiController::class, 'updateEta']);
 
     // Tracking Events (Slide 07 & Slide 12: GET tracking, POST tracking)
     Route::get('/shipments/{shipment}/tracking', [TrackingApiController::class, 'index']);
     Route::post('/shipments/{shipment}/tracking', [TrackingApiController::class, 'store']);
+
+    // Exceptions (Slide 08 & Slide 12: GET exceptions, POST exceptions, PATCH exceptions/{id})
+    Route::get('/shipments/{shipment}/exceptions', [ExceptionApiController::class, 'index']);
+    Route::post('/shipments/{shipment}/exceptions', [ExceptionApiController::class, 'store']);
+    Route::patch('/exceptions/{exception}', [ExceptionApiController::class, 'update']);
 
     // Carriers (Slide 12: GET, POST)
     Route::get('/carriers', [CarrierApiController::class, 'index']);
