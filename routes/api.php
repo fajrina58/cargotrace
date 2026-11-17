@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CarrierApiController;
+use App\Http\Controllers\Api\LocationApiController;
+use App\Http\Controllers\Api\ShipmentApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,5 +20,19 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
-});
 
+    // Shipments (Slide 12: GET, POST, GET {id}, PUT/PATCH {id}, DELETE {id})
+    Route::get('/shipments', [ShipmentApiController::class, 'index']);
+    Route::post('/shipments', [ShipmentApiController::class, 'store']);
+    Route::get('/shipments/{shipment}', [ShipmentApiController::class, 'show']);
+    Route::match(['put', 'patch'], '/shipments/{shipment}', [ShipmentApiController::class, 'update']);
+    Route::delete('/shipments/{shipment}', [ShipmentApiController::class, 'destroy']);
+
+    // Carriers (Slide 12: GET, POST)
+    Route::get('/carriers', [CarrierApiController::class, 'index']);
+    Route::post('/carriers', [CarrierApiController::class, 'store']);
+
+    // Locations (Slide 12: GET, POST)
+    Route::get('/locations', [LocationApiController::class, 'index']);
+    Route::post('/locations', [LocationApiController::class, 'store']);
+});

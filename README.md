@@ -2,7 +2,7 @@
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/PHPUnit-38%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-51%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
 > **Antigravity Final Project (UAS) — Web Programming 2**  
@@ -130,7 +130,7 @@ php artisan test
 ```
 
 ### Test Suite Summary
-- **Unit & Feature Tests:** 38 tests, 109 assertions (100% passing).
+- **Unit & Feature Tests:** 51 tests, 162 assertions (100% passing).
 - **Coverage Areas:**
   - Valid and invalid web login workflows
   - Role-based redirection and access control
@@ -139,18 +139,36 @@ php artisan test
   - REST API Login (`200 OK` with Sanctum Bearer token) and Invalid Login (`401 Unauthorized`)
   - Protected API routes (`401 Unauthorized` without token)
   - Token Revocation (`/api/logout`)
+  - Master Carriers management (CRUD by Admin, non-admin blocked, Web & API)
+  - Master Locations management (CRUD by Admin, coordinate validation, non-admin blocked, Web & API)
+  - Shipments management (Creation by Operator/Admin with items, auto-numbering, initial tracking event and audit log, Web & API)
+  - Customer data isolation (Customer cannot view other customers' shipments & receives 403, Web & API)
+  - Soft-delete shipments (restricted to Administrator only, Web & API)
 
 ---
 
-## 7. REST API Endpoints (Milestone P8)
+## 7. REST API Endpoints (Milestones P8 & P9)
 
-All API responses follow a consistent JSON envelope:
+All API responses follow a consistent JSON envelope with standard HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`):
 
-### Authentication Endpoints
-- `POST /api/register` &mdash; Register customer user.
-- `POST /api/login` &mdash; Authenticate and obtain Sanctum API token.
-- `POST /api/logout` &mdash; Revoke API token (requires `Bearer <token>`).
-- `GET /api/user` &mdash; Retrieve authenticated user profile (requires `Bearer <token>`).
+### 7.1. Authentication
+- `POST /api/register` &mdash; Register customer user (`201 Created`).
+- `POST /api/login` &mdash; Authenticate and obtain Sanctum API token (`200 OK`).
+- `POST /api/logout` &mdash; Revoke API token (`200 OK`).
+- `GET /api/user` &mdash; Retrieve authenticated user profile (`200 OK`).
+
+### 7.2. Shipments (Slide 12)
+- `GET /api/shipments` &mdash; Paginated shipments list (server-side filtering & role-scoped: Customer sees only own; Operator/Admin sees all).
+- `POST /api/shipments` &mdash; Create shipment + items + initial tracking checkpoint (Operator/Admin).
+- `GET /api/shipments/{id}` &mdash; Detailed shipment with manifest items & tracking stream (enforces Customer owner isolation).
+- `PUT/PATCH /api/shipments/{id}` &mdash; Update shipment specifications (Operator/Admin).
+- `DELETE /api/shipments/{id}` &mdash; Soft delete shipment (Admin only).
+
+### 7.3. Related Master Resources (Slide 12)
+- `GET /api/carriers` &mdash; List active carriers.
+- `POST /api/carriers` &mdash; Create new carrier (Admin only).
+- `GET /api/locations` &mdash; List logistics ports and hubs.
+- `POST /api/locations` &mdash; Create location with precision coordinates (Admin only).
 
 Example Login Response (`200 OK`):
 ```json
