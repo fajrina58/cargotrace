@@ -37,12 +37,15 @@
 
 ## 3. Project Documentation
 
-Comprehensive technical specifications are available in the [`docs/`](file:///c:/xampp/htdocs/cargotrace/docs) directory:
+Comprehensive technical specifications and verified deliverables are available in the [`docs/`](file:///c:/xampp/htdocs/cargotrace/docs) directory:
 - [docs/brief.md](file:///c:/xampp/htdocs/cargotrace/docs/brief.md) &mdash; Lecturer's 25-slide project brief specification.
 - [docs/ERD.md](file:///c:/xampp/htdocs/cargotrace/docs/ERD.md) &mdash; Complete database design, data dictionary for 11 tables, and constraint mapping.
-- [docs/erd.mmd](file:///c:/xampp/htdocs/cargotrace/docs/erd.mmd) &mdash; Raw Mermaid ER diagram source.
 - [docs/architecture.md](file:///c:/xampp/htdocs/cargotrace/docs/architecture.md) &mdash; Multi-tier service layer architecture and external API strategy.
 - [docs/use-cases.md](file:///c:/xampp/htdocs/cargotrace/docs/use-cases.md) &mdash; Detailed use cases and RBAC permission matrix.
+- [docs/API.md](file:///c:/xampp/htdocs/cargotrace/docs/API.md) &mdash; Complete REST API endpoint reference and JSON schemas.
+- [docs/postman/cargotrace_collection.json](file:///c:/xampp/htdocs/cargotrace/docs/postman/cargotrace_collection.json) &mdash; Production-ready Postman collection with auto-token script.
+- [docs/interview_guide.md](file:///c:/xampp/htdocs/cargotrace/docs/interview_guide.md) &mdash; Code ownership defense cheat sheet for lecturer examination (Slide 19).
+- [docs/test_evidence.md](file:///c:/xampp/htdocs/cargotrace/docs/test_evidence.md) &mdash; Test execution evidence verifying 99 passing tests (422 assertions).
 
 ---
 
