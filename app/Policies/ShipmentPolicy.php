@@ -52,4 +52,39 @@ class ShipmentPolicy
     {
         return $user->isAdmin();
     }
+
+    /**
+     * Determine whether the user can view tracking stream & timeline.
+     * Customers can view only their own shipments; Operators and Admins can view any.
+     */
+    public function viewTracking(User $user, Shipment $shipment): bool
+    {
+        return $this->view($user, $shipment);
+    }
+
+    /**
+     * Determine whether the user can add new tracking checkpoint events.
+     * Only Operators and Admins can log checkpoints, and the shipment must not be soft-deleted.
+     */
+    public function addTracking(User $user, Shipment $shipment): bool
+    {
+        return ($user->isAdmin() || $user->isOperator()) && ! $shipment->trashed();
+    }
+
+    /**
+     * Determine whether the user can transition shipment status.
+     * Only Operators and Admins can transition status, and terminal status cannot transition.
+     */
+    public function transitionStatus(User $user, Shipment $shipment): bool
+    {
+        if (! ($user->isAdmin() || $user->isOperator())) {
+            return false;
+        }
+
+        if ($shipment->trashed() || $shipment->current_status->isTerminal()) {
+            return false;
+        }
+
+        return true;
+    }
 }

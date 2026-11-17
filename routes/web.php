@@ -37,6 +37,8 @@ Route::middleware(['auth', 'role:customer,admin'])->prefix('customer')->name('cu
 Route::middleware('auth')->group(function () {
     // Shipments
     Route::resource('shipments', ShipmentController::class);
+    Route::post('/shipments/{shipment}/transition', [ShipmentController::class, 'transition'])->name('shipments.transition');
+    Route::post('/shipments/{shipment}/tracking', [ShipmentController::class, 'addTracking'])->name('shipments.tracking.store');
 
     // Carriers
     Route::resource('carriers', CarrierController::class);

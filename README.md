@@ -2,7 +2,7 @@
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/PHPUnit-51%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-64%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
 > **Antigravity Final Project (UAS) — Web Programming 2**  
@@ -130,7 +130,7 @@ php artisan test
 ```
 
 ### Test Suite Summary
-- **Unit & Feature Tests:** 51 tests, 162 assertions (100% passing).
+- **Unit & Feature Tests:** 64 tests, 209 assertions (100% passing).
 - **Coverage Areas:**
   - Valid and invalid web login workflows
   - Role-based redirection and access control
@@ -144,10 +144,17 @@ php artisan test
   - Shipments management (Creation by Operator/Admin with items, auto-numbering, initial tracking event and audit log, Web & API)
   - Customer data isolation (Customer cannot view other customers' shipments & receives 403, Web & API)
   - Soft-delete shipments (restricted to Administrator only, Web & API)
+  - Shipment lifecycle state machine validation (`CREATED` -> `BOOKED` -> `PICKED_UP` -> `IN_TRANSIT` -> `DELIVERED`, Web & API)
+  - Invalid skip transitions and backward rewind transitions rejected (`422 Unprocessable Content`)
+  - Terminal state `DELIVERED` immutability (cannot modify delivered shipments)
+  - Automatic `actual_departure` and `actual_arrival` timestamp generation
+  - Append-only tracking checkpoint stream and timeline (`GET` and `POST /api/shipments/{id}/tracking`)
+  - Customer in-app notification dispatch on status changes and operational incident alerts
+  - Coordinate range validation (`latitude` between -90 and 90, `longitude` between -180 and 180)
 
 ---
 
-## 7. REST API Endpoints (Milestones P8 & P9)
+## 7. REST API Endpoints (Milestones P8, P9 & P10)
 
 All API responses follow a consistent JSON envelope with standard HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`):
 
@@ -157,14 +164,19 @@ All API responses follow a consistent JSON envelope with standard HTTP status co
 - `POST /api/logout` &mdash; Revoke API token (`200 OK`).
 - `GET /api/user` &mdash; Retrieve authenticated user profile (`200 OK`).
 
-### 7.2. Shipments (Slide 12)
+### 7.2. Shipments & Status Transition (Slide 06 & Slide 12)
 - `GET /api/shipments` &mdash; Paginated shipments list (server-side filtering & role-scoped: Customer sees only own; Operator/Admin sees all).
 - `POST /api/shipments` &mdash; Create shipment + items + initial tracking checkpoint (Operator/Admin).
 - `GET /api/shipments/{id}` &mdash; Detailed shipment with manifest items & tracking stream (enforces Customer owner isolation).
 - `PUT/PATCH /api/shipments/{id}` &mdash; Update shipment specifications (Operator/Admin).
 - `DELETE /api/shipments/{id}` &mdash; Soft delete shipment (Admin only).
+- `POST /api/shipments/{id}/transition` &mdash; Advance status through validated lifecycle (`CREATED` &rarr; `BOOKED` &rarr; `PICKED_UP` &rarr; `IN_TRANSIT` &rarr; `DELIVERED`) with operational notes (Operator/Admin).
 
-### 7.3. Related Master Resources (Slide 12)
+### 7.3. Tracking Checkpoints & Timeline (Slide 07 & Slide 12)
+- `GET /api/shipments/{id}/tracking` &mdash; Chronological append-only tracking checkpoints and current geographic position (Customer sees own shipment; Operator/Admin sees all).
+- `POST /api/shipments/{id}/tracking` &mdash; Append a new in-transit tracking checkpoint with precision coordinates, notes, and optional exception flag (Operator/Admin).
+
+### 7.4. Related Master Resources (Slide 12)
 - `GET /api/carriers` &mdash; List active carriers.
 - `POST /api/carriers` &mdash; Create new carrier (Admin only).
 - `GET /api/locations` &mdash; List logistics ports and hubs.

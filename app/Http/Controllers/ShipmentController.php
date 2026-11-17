@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ShipmentStatus;
 use App\Enums\UserRole;
 use App\Http\Requests\Shipment\StoreShipmentRequest;
+use App\Http\Requests\Shipment\TransitionStatusRequest;
 use App\Http\Requests\Shipment\UpdateShipmentRequest;
+use App\Http\Requests\Tracking\StoreTrackingEventRequest;
 use App\Models\Carrier;
 use App\Models\DelaySetting;
 use App\Models\Location;
 use App\Models\Shipment;
 use App\Models\User;
 use App\Services\ShipmentService;
+use App\Services\TrackingService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -19,7 +23,8 @@ use Illuminate\View\View;
 class ShipmentController extends Controller
 {
     public function __construct(
-        protected ShipmentService $shipmentService
+        protected ShipmentService $shipmentService,
+        protected TrackingService $trackingService
     ) {}
 
     public function index(Request $request): View
@@ -67,10 +72,52 @@ class ShipmentController extends Controller
             'delaySetting',
             'items',
             'trackingEvents.creator',
+            'trackingEvents.location',
             'exceptions',
         ]);
 
-        return view('shipments.show', compact('shipment'));
+        $locations = Location::where('is_active', true)->orderBy('name')->get();
+        $nextStatus = $shipment->current_status->nextStatus();
+
+        return view('shipments.show', compact('shipment', 'locations', 'nextStatus'));
+    }
+
+    /**
+     * Transition shipment status through lifecycle (Slide 06).
+     */
+    public function transition(TransitionStatusRequest $request, Shipment $shipment): RedirectResponse
+    {
+        Gate::authorize('transitionStatus', $shipment);
+
+        $validated = $request->validated();
+        $targetStatus = ShipmentStatus::from($validated['status']);
+
+        $this->shipmentService->transitionStatus(
+            $shipment,
+            $targetStatus,
+            $request->user(),
+            $validated
+        );
+
+        return redirect()->route('shipments.show', $shipment)
+            ->with('success', "Shipment status successfully transitioned to {$targetStatus->value}.");
+    }
+
+    /**
+     * Add an append-only tracking checkpoint (Slide 07).
+     */
+    public function addTracking(StoreTrackingEventRequest $request, Shipment $shipment): RedirectResponse
+    {
+        Gate::authorize('addTracking', $shipment);
+
+        $this->trackingService->recordEvent(
+            $shipment,
+            $request->validated(),
+            $request->user()
+        );
+
+        return redirect()->route('shipments.show', $shipment)
+            ->with('success', 'Tracking checkpoint logged successfully.');
     }
 
     public function edit(Shipment $shipment): View

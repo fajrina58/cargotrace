@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\ShipmentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Shipment\StoreShipmentRequest;
+use App\Http\Requests\Shipment\TransitionStatusRequest;
 use App\Http\Requests\Shipment\UpdateShipmentRequest;
 use App\Models\Shipment;
 use App\Services\ShipmentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ShipmentApiController extends Controller
 {
@@ -89,6 +92,31 @@ class ShipmentApiController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Shipment updated successfully.',
+            'data' => $updated,
+        ], 200);
+    }
+
+    /**
+     * Transition shipment status through lifecycle state machine (Slide 06).
+     * Enforces transition sequence: CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED.
+     */
+    public function transition(TransitionStatusRequest $request, Shipment $shipment): JsonResponse
+    {
+        Gate::authorize('transitionStatus', $shipment);
+
+        $validated = $request->validated();
+        $targetStatus = ShipmentStatus::from($validated['status']);
+
+        $updated = $this->shipmentService->transitionStatus(
+            $shipment,
+            $targetStatus,
+            $request->user(),
+            $validated
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => "Shipment status transitioned to {$targetStatus->value} successfully.",
             'data' => $updated,
         ], 200);
     }

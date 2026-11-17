@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CarrierApiController;
 use App\Http\Controllers\Api\LocationApiController;
 use App\Http\Controllers\Api\ShipmentApiController;
+use App\Http\Controllers\Api\TrackingApiController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,6 +28,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/shipments/{shipment}', [ShipmentApiController::class, 'show']);
     Route::match(['put', 'patch'], '/shipments/{shipment}', [ShipmentApiController::class, 'update']);
     Route::delete('/shipments/{shipment}', [ShipmentApiController::class, 'destroy']);
+    Route::post('/shipments/{shipment}/transition', [ShipmentApiController::class, 'transition']);
+
+    // Tracking Events (Slide 07 & Slide 12: GET tracking, POST tracking)
+    Route::get('/shipments/{shipment}/tracking', [TrackingApiController::class, 'index']);
+    Route::post('/shipments/{shipment}/tracking', [TrackingApiController::class, 'store']);
 
     // Carriers (Slide 12: GET, POST)
     Route::get('/carriers', [CarrierApiController::class, 'index']);

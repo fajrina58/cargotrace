@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\ShipmentStatus;
 use App\Models\AuditLog;
 use App\Models\DelaySetting;
+use App\Models\Notification;
 use App\Models\Shipment;
 use App\Models\ShipmentItem;
 use App\Models\TrackingEvent;
@@ -12,6 +13,7 @@ use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class ShipmentService
 {
@@ -141,6 +143,121 @@ class ShipmentService
             ]);
 
             return $shipment->fresh(['customer', 'carrier', 'origin', 'destination', 'items']);
+        });
+    }
+
+    /**
+     * Transition shipment status through validated lifecycle state machine.
+     * Rule: CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED (Slide 06)
+     *
+     * @param Shipment $shipment
+     * @param ShipmentStatus|string $targetStatus
+     * @param User $actor
+     * @param array $eventData
+     * @return Shipment
+     * @throws ValidationException
+     */
+    public function transitionStatus(Shipment $shipment, ShipmentStatus|string $targetStatus, User $actor, array $eventData = []): Shipment
+    {
+        if (is_string($targetStatus)) {
+            $enumStatus = ShipmentStatus::tryFrom($targetStatus);
+            if (! $enumStatus) {
+                throw ValidationException::withMessages([
+                    'status' => "The status '{$targetStatus}' is not a valid shipment status.",
+                ]);
+            }
+            $targetStatus = $enumStatus;
+        }
+
+        // Terminal status check: DELIVERED cannot transition further
+        if ($shipment->current_status->isTerminal()) {
+            throw ValidationException::withMessages([
+                'status' => "Shipment #{$shipment->shipment_number} has reached terminal status '{$shipment->current_status->value}' and cannot transition further.",
+            ]);
+        }
+
+        // State machine transition validation
+        if (! $shipment->current_status->canTransitionTo($targetStatus)) {
+            throw ValidationException::withMessages([
+                'status' => "Invalid status transition from '{$shipment->current_status->value}' to '{$targetStatus->value}'. Valid sequence is: CREATED -> BOOKED -> PICKED_UP -> IN_TRANSIT -> DELIVERED.",
+            ]);
+        }
+
+        return DB::transaction(function () use ($shipment, $targetStatus, $actor, $eventData) {
+            $oldStatus = $shipment->current_status;
+
+            // Update operational departure timestamp on PICKED_UP / IN_TRANSIT
+            if (in_array($targetStatus, [ShipmentStatus::PICKED_UP, ShipmentStatus::IN_TRANSIT], true) && ! $shipment->actual_departure) {
+                $shipment->actual_departure = ! empty($eventData['event_time']) ? $eventData['event_time'] : now();
+            }
+
+            // Update operational arrival timestamp on DELIVERED
+            if ($targetStatus === ShipmentStatus::DELIVERED && ! $shipment->actual_arrival) {
+                $shipment->actual_arrival = ! empty($eventData['event_time']) ? $eventData['event_time'] : now();
+            }
+
+            $shipment->current_status = $targetStatus;
+            $shipment->save();
+
+            // Default location resolution based on milestone status
+            $locationId = $eventData['location_id'] ?? null;
+            $locationName = $eventData['location_name'] ?? null;
+            $latitude = $eventData['latitude'] ?? null;
+            $longitude = $eventData['longitude'] ?? null;
+
+            if (! $locationId && ! $locationName) {
+                if ($targetStatus === ShipmentStatus::DELIVERED && $shipment->destination) {
+                    $locationId = $shipment->destination_id;
+                    $locationName = $shipment->destination->name;
+                    $latitude = $shipment->destination->latitude;
+                    $longitude = $shipment->destination->longitude;
+                } elseif (($targetStatus === ShipmentStatus::PICKED_UP || $targetStatus === ShipmentStatus::BOOKED) && $shipment->origin) {
+                    $locationId = $shipment->origin_id;
+                    $locationName = $shipment->origin->name;
+                    $latitude = $shipment->origin->latitude;
+                    $longitude = $shipment->origin->longitude;
+                }
+            }
+
+            // Append tracking event through TrackingService
+            app(TrackingService::class)->recordEvent($shipment, [
+                'location_id' => $locationId,
+                'location_name' => $locationName,
+                'latitude' => $latitude,
+                'longitude' => $longitude,
+                'event_type' => $targetStatus->value,
+                'status' => $targetStatus->value,
+                'event_time' => $eventData['event_time'] ?? now(),
+                'description' => $eventData['description'] ?? "Shipment transitioned to {$targetStatus->value}.",
+                'is_exception' => ! empty($eventData['is_exception']),
+            ], $actor);
+
+            // Record audit log for status transition
+            AuditLog::create([
+                'user_id' => $actor->id,
+                'action' => 'STATUS_TRANSITION',
+                'auditable_type' => Shipment::class,
+                'auditable_id' => $shipment->id,
+                'old_values' => ['current_status' => $oldStatus->value],
+                'new_values' => [
+                    'current_status' => $targetStatus->value,
+                    'notes' => $eventData['description'] ?? null,
+                ],
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+            ]);
+
+            // Dispatch customer in-app notification
+            Notification::create([
+                'user_id' => $shipment->customer_id,
+                'shipment_id' => $shipment->id,
+                'type' => 'STATUS_UPDATE',
+                'title' => "Shipment #{$shipment->shipment_number}: {$targetStatus->value}",
+                'message' => "Your shipment has progressed to {$targetStatus->value}." . (! empty($eventData['description']) ? " Notes: {$eventData['description']}" : ''),
+                'is_read' => false,
+            ]);
+
+            return $shipment->fresh(['customer', 'carrier', 'origin', 'destination', 'latestTrackingEvent', 'trackingEvents']);
         });
     }
 
