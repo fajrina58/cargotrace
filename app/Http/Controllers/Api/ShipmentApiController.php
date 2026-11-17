@@ -10,6 +10,7 @@ use App\Http\Requests\Shipment\UpdateEtaRequest;
 use App\Http\Requests\Shipment\UpdateShipmentRequest;
 use App\Models\Shipment;
 use App\Services\EtaService;
+use App\Services\External\WeatherService;
 use App\Services\ShipmentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -143,6 +144,91 @@ class ShipmentApiController extends Controller
             'success' => true,
             'message' => 'Shipment ETA updated and delay status evaluated successfully.',
             'data' => $updated,
+        ], 200);
+    }
+
+    /**
+     * Get structured map data and route coordinates for Leaflet.js (Slide 09).
+     */
+    public function mapData(Request $request, Shipment $shipment): JsonResponse
+    {
+        Gate::authorize('view', $shipment);
+
+        $shipment->load(['origin', 'destination', 'trackingEvents']);
+
+        $routeCoordinates = [];
+        if ($shipment->origin && $shipment->origin->latitude !== null && $shipment->origin->longitude !== null) {
+            $routeCoordinates[] = [(float) $shipment->origin->latitude, (float) $shipment->origin->longitude];
+        }
+
+        $checkpoints = [];
+        foreach ($shipment->trackingEvents as $event) {
+            if ($event->latitude !== null && $event->longitude !== null) {
+                $coord = [(float) $event->latitude, (float) $event->longitude];
+                $routeCoordinates[] = $coord;
+                $checkpoints[] = [
+                    'id' => $event->id,
+                    'event_type' => $event->event_type,
+                    'status' => $event->status,
+                    'location_name' => $event->location_name,
+                    'latitude' => (float) $event->latitude,
+                    'longitude' => (float) $event->longitude,
+                    'event_time' => $event->event_time?->toISOString(),
+                    'description' => $event->description,
+                    'is_exception' => (bool) $event->is_exception,
+                ];
+            }
+        }
+
+        if ($shipment->destination && $shipment->destination->latitude !== null && $shipment->destination->longitude !== null) {
+            $routeCoordinates[] = [(float) $shipment->destination->latitude, (float) $shipment->destination->longitude];
+        }
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'shipment_id' => $shipment->id,
+                'shipment_number' => $shipment->shipment_number,
+                'origin' => $shipment->origin ? [
+                    'name' => $shipment->origin->name,
+                    'city' => $shipment->origin->city,
+                    'country' => $shipment->origin->country,
+                    'latitude' => (float) $shipment->origin->latitude,
+                    'longitude' => (float) $shipment->origin->longitude,
+                ] : null,
+                'destination' => $shipment->destination ? [
+                    'name' => $shipment->destination->name,
+                    'city' => $shipment->destination->city,
+                    'country' => $shipment->destination->country,
+                    'latitude' => (float) $shipment->destination->latitude,
+                    'longitude' => (float) $shipment->destination->longitude,
+                ] : null,
+                'checkpoints' => $checkpoints,
+                'route_coordinates' => $routeCoordinates,
+                'tile_layer' => [
+                    'url' => 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    'attribution' => '© OpenStreetMap contributors',
+                ],
+            ],
+        ], 200);
+    }
+
+    /**
+     * Get live environmental weather context for shipment locations (Slide 09).
+     */
+    public function weather(Request $request, Shipment $shipment, WeatherService $weatherService): JsonResponse
+    {
+        Gate::authorize('view', $shipment);
+
+        $weather = $weatherService->getWeatherForShipment($shipment);
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'shipment_id' => $shipment->id,
+                'shipment_number' => $shipment->shipment_number,
+                'weather' => $weather,
+            ],
         ], 200);
     }
 

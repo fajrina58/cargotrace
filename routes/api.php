@@ -31,6 +31,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/shipments/{shipment}', [ShipmentApiController::class, 'destroy']);
     Route::post('/shipments/{shipment}/transition', [ShipmentApiController::class, 'transition']);
     Route::patch('/shipments/{shipment}/eta', [ShipmentApiController::class, 'updateEta']);
+    Route::get('/shipments/{shipment}/map-data', [ShipmentApiController::class, 'mapData']);
+    Route::get('/shipments/{shipment}/weather', [ShipmentApiController::class, 'weather']);
 
     // Tracking Events (Slide 07 & Slide 12: GET tracking, POST tracking)
     Route::get('/shipments/{shipment}/tracking', [TrackingApiController::class, 'index']);

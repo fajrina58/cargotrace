@@ -15,6 +15,7 @@ use App\Models\Location;
 use App\Models\Shipment;
 use App\Models\User;
 use App\Services\EtaService;
+use App\Services\External\WeatherService;
 use App\Services\ShipmentService;
 use App\Services\TrackingService;
 use Illuminate\Http\RedirectResponse;
@@ -62,7 +63,7 @@ class ShipmentController extends Controller
             ->with('success', "Shipment #{$shipment->shipment_number} created successfully.");
     }
 
-    public function show(Shipment $shipment): View
+    public function show(Shipment $shipment, WeatherService $weatherService): View
     {
         Gate::authorize('view', $shipment);
 
@@ -83,7 +84,62 @@ class ShipmentController extends Controller
         $delaySettings = DelaySetting::all();
         $nextStatus = $shipment->current_status->nextStatus();
 
-        return view('shipments.show', compact('shipment', 'locations', 'delaySettings', 'nextStatus'));
+        // Build Leaflet map route coordinates and points (Slide 09)
+        $routeCoordinates = [];
+        if ($shipment->origin && $shipment->origin->latitude !== null && $shipment->origin->longitude !== null) {
+            $routeCoordinates[] = [(float) $shipment->origin->latitude, (float) $shipment->origin->longitude];
+        }
+
+        $checkpoints = [];
+        foreach ($shipment->trackingEvents as $event) {
+            if ($event->latitude !== null && $event->longitude !== null) {
+                $coord = [(float) $event->latitude, (float) $event->longitude];
+                $routeCoordinates[] = $coord;
+                $checkpoints[] = [
+                    'id' => $event->id,
+                    'event_type' => $event->event_type,
+                    'status' => $event->status,
+                    'location_name' => $event->location_name,
+                    'latitude' => (float) $event->latitude,
+                    'longitude' => (float) $event->longitude,
+                    'event_time' => $event->event_time?->format('d M Y, H:i'),
+                    'description' => $event->description,
+                    'is_exception' => (bool) $event->is_exception,
+                ];
+            }
+        }
+
+        if ($shipment->destination && $shipment->destination->latitude !== null && $shipment->destination->longitude !== null) {
+            $routeCoordinates[] = [(float) $shipment->destination->latitude, (float) $shipment->destination->longitude];
+        }
+
+        $mapData = [
+            'origin' => $shipment->origin ? [
+                'name' => $shipment->origin->name,
+                'city' => $shipment->origin->city,
+                'country' => $shipment->origin->country,
+                'latitude' => (float) $shipment->origin->latitude,
+                'longitude' => (float) $shipment->origin->longitude,
+            ] : null,
+            'destination' => $shipment->destination ? [
+                'name' => $shipment->destination->name,
+                'city' => $shipment->destination->city,
+                'country' => $shipment->destination->country,
+                'latitude' => (float) $shipment->destination->latitude,
+                'longitude' => (float) $shipment->destination->longitude,
+            ] : null,
+            'checkpoints' => $checkpoints,
+            'route_coordinates' => $routeCoordinates,
+            'tile_layer' => [
+                'url' => 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                'attribution' => '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            ],
+        ];
+
+        // Fetch live environmental weather context (Slide 09)
+        $weatherData = $weatherService->getWeatherForShipment($shipment);
+
+        return view('shipments.show', compact('shipment', 'locations', 'delaySettings', 'nextStatus', 'mapData', 'weatherData'));
     }
 
     /**

@@ -2,7 +2,7 @@
 
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
-[![Tests](https://img.shields.io/badge/PHPUnit-77%20Passed-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/PHPUnit-85%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
 > **Antigravity Final Project (UAS) — Web Programming 2**  
@@ -130,7 +130,7 @@ php artisan test
 ```
 
 ### Test Suite Summary
-- **Unit & Feature Tests:** 77 tests, 281 assertions (100% passing).
+- **Unit & Feature Tests:** 85 tests, 329 assertions (100% passing).
 - **Coverage Areas:**
   - Valid and invalid web login workflows
   - Role-based redirection and access control
@@ -156,10 +156,14 @@ php artisan test
   - Configurable threshold rule scenarios per group (Group A: 12h, Group B: 18h, Group C: 24h)
   - Operational Exception reporting across all 6 mandatory incident types (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`)
   - Full exception lifecycle management (`OPEN` -> `INVESTIGATING` -> `RESOLVED`) with mandatory resolution notes and resolver tracking
+  - Live Weather API integration via Open-Meteo with graceful timeout/offline degradation and compliance disclaimer
+  - Geocoding and reverse geocoding via OpenStreetMap / Nominatim with policy-compliant User-Agent
+  - Interactive Leaflet.js route map plotting origin, chronological checkpoints, exception pins, destination, and polyline
+  - REST API endpoints for GeoJSON route map data (`/api/shipments/{id}/map-data`) and live weather (`/api/shipments/{id}/weather`)
 
 ---
 
-## 7. REST API Endpoints (Milestones P8, P9, P10 & P11)
+## 7. REST API Endpoints (Milestones P8, P9, P10, P11 & P12)
 
 All API responses follow a consistent JSON envelope with standard HTTP status codes (`200`, `201`, `401`, `403`, `404`, `422`):
 
@@ -177,6 +181,8 @@ All API responses follow a consistent JSON envelope with standard HTTP status co
 - `DELETE /api/shipments/{id}` &mdash; Soft delete shipment (Admin only).
 - `POST /api/shipments/{id}/transition` &mdash; Advance status through validated lifecycle (`CREATED` &rarr; `BOOKED` &rarr; `PICKED_UP` &rarr; `IN_TRANSIT` &rarr; `DELIVERED`) with operational notes (Operator/Admin).
 - `PATCH /api/shipments/{id}/eta` &mdash; Update dynamic ETA, recalculate deterministic delay duration and severity, and evaluate group threshold breaches (Operator/Admin).
+- `GET /api/shipments/{id}/map-data` &mdash; Structured coordinates, bounding boxes, route polyline, and tile attribution for Leaflet.js rendering (Slide 09).
+- `GET /api/shipments/{id}/weather` &mdash; Live environmental weather reports at current transit position and destination facility via Open-Meteo (Slide 09).
 
 ### 7.3. Tracking Checkpoints & Timeline (Slide 07 & Slide 12)
 - `GET /api/shipments/{id}/tracking` &mdash; Chronological append-only tracking checkpoints and current geographic position (Customer sees own shipment; Operator/Admin sees all).

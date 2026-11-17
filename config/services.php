@@ -35,4 +35,17 @@ return [
         ],
     ],
 
+    'weather' => [
+        'provider' => env('WEATHER_API_PROVIDER', 'open-meteo'),
+        'timeout' => env('WEATHER_API_TIMEOUT', 5),
+        'api_key' => env('WEATHER_API_KEY', null),
+    ],
+
+    'geocoding' => [
+        'provider' => env('GEOCODING_API_PROVIDER', 'nominatim'),
+        'timeout' => env('GEOCODING_API_TIMEOUT', 5),
+        'api_key' => env('GEOCODING_API_KEY', null),
+        'user_agent' => env('GEOCODING_USER_AGENT', 'CargoTrace/1.0 (logistics-platform)'),
+    ],
+
 ];
