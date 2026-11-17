@@ -1,0 +1,522 @@
+{
+  "info": {
+    "_postman_id": "cargotrace-api-v1-uas",
+    "name": "CargoTrace REST API Collection",
+    "description": "Comprehensive REST API collection for CargoTrace — Global Shipment Visibility & Tracking Platform.\n\nCovers Milestones P8 through P15 (Authentication, Shipments, Lifecycle State Machine, Checkpoint Streaming, Deterministic Delay/ETA, Operational Exceptions, Leaflet/OSM Route Data, Live Open-Meteo Weather, Dashboard Metrics, and In-App Notifications).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "01 Authentication",
+      "item": [
+        {
+          "name": "Register Customer User",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Wijaya\",\n  \"email\": \"andi.customer@cargotrace.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\",\n  \"phone\": \"+62-812-9988-7766\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": ["{{base_url}}"],
+              "path": ["register"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.environment.set('token', json.data.token);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (Admin / Operator / Customer)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@cargotrace.com\",\n  \"password\": \"password\",\n  \"device_name\": \"postman-client\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/login",
+              "host": ["{{base_url}}"],
+              "path": ["login"]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.environment.set('token', json.data.token);",
+                  "        pm.environment.set('user_role', json.data.user.role);",
+                  "    }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Authenticated User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/user",
+              "host": ["{{base_url}}"],
+              "path": ["user"]
+            }
+          }
+        },
+        {
+          "name": "Logout (Revoke API Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": ["{{base_url}}"],
+              "path": ["logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Shipments",
+      "item": [
+        {
+          "name": "List Shipments (Scoped & Filtered)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments?page=1&per_page=10",
+              "host": ["{{base_url}}"],
+              "path": ["shipments"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "per_page", "value": "10" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "status", "value": "IN_TRANSIT", "disabled": true },
+                { "key": "carrier_id", "value": "1", "disabled": true },
+                { "key": "is_delayed", "value": "1", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Shipment (Operator / Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 3,\n  \"carrier_id\": 1,\n  \"origin_id\": 1,\n  \"destination_id\": 2,\n  \"delay_setting_id\": 1,\n  \"cargo_type\": \"High-Value Microchips\",\n  \"total_weight\": 1250.50,\n  \"total_volume\": 8.20,\n  \"expected_departure\": \"2026-11-20T08:00:00\",\n  \"expected_arrival\": \"2026-11-28T18:00:00\",\n  \"items\": [\n    {\n      \"item_name\": \"Silicon Wafers Batch A\",\n      \"sku\": \"WAF-SIL-001\",\n      \"quantity\": 500,\n      \"unit\": \"PIECES\",\n      \"weight\": 600.00,\n      \"volume\": 4.00,\n      \"is_hazardous\": false\n    },\n    {\n      \"item_name\": \"Embedded PCB Modules\",\n      \"sku\": \"PCB-MOD-002\",\n      \"quantity\": 200,\n      \"unit\": \"BOXES\",\n      \"weight\": 650.50,\n      \"volume\": 4.20,\n      \"is_hazardous\": false\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipments",
+              "host": ["{{base_url}}"],
+              "path": ["shipments"]
+            }
+          }
+        },
+        {
+          "name": "Get Shipment Details (Scoped by Role)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Shipment Specs",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"carrier_id\": 1,\n  \"delay_setting_id\": 1,\n  \"cargo_type\": \"Premium Industrial Machinery\",\n  \"total_weight\": 1500.00,\n  \"total_volume\": 10.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Advance Status Transition (State Machine)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_TRANSIT\",\n  \"location_id\": 1,\n  \"notes\": \"Vessel has departed origin berth and reached open water corridor.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/transition",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "transition"]
+            }
+          }
+        },
+        {
+          "name": "Update Dynamic ETA & Calculate Delay",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estimated_arrival\": \"2026-11-29T22:00:00\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/eta",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "eta"]
+            }
+          }
+        },
+        {
+          "name": "Get GeoJSON Route Map Data",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/map-data",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "map-data"]
+            }
+          }
+        },
+        {
+          "name": "Get Live Weather Report (Open-Meteo)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/weather",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "weather"]
+            }
+          }
+        },
+        {
+          "name": "Soft Delete Shipment (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Tracking Events",
+      "item": [
+        {
+          "name": "Get Tracking Checkpoint Stream",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/tracking",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "tracking"]
+            }
+          }
+        },
+        {
+          "name": "Append In-Transit Checkpoint (Append-Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_TRANSIT\",\n  \"event_type\": \"CHECKPOINT\",\n  \"location_id\": 2,\n  \"location_name\": \"Sunda Strait Maritime Waypoint\",\n  \"latitude\": -5.9234000,\n  \"longitude\": 105.8123000,\n  \"event_time\": \"2026-11-21T14:30:00\",\n  \"description\": \"Vessel successfully cleared navigation checkpoint Alpha in good order.\",\n  \"is_exception\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/tracking",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "tracking"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Operational Exceptions",
+      "item": [
+        {
+          "name": "List Shipment Exceptions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/exceptions",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "exceptions"]
+            }
+          }
+        },
+        {
+          "name": "Report Incident (CUSTOMS_HOLD / WEATHER / etc.)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exception_type\": \"CUSTOMS_HOLD\",\n  \"severity\": \"MEDIUM\",\n  \"description\": \"Secondary inspection required by destination border authority due to documentation verification.\",\n  \"location_id\": 2\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/shipments/{{shipment_id}}/exceptions",
+              "host": ["{{base_url}}"],
+              "path": ["shipments", "{{shipment_id}}", "exceptions"]
+            }
+          }
+        },
+        {
+          "name": "Resolve or Update Exception Lifecycle",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\",\n  \"resolution_notes\": \"Customs clearance certificate approved. Shipment released from inspection hold and transit resumed.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/exceptions/1",
+              "host": ["{{base_url}}"],
+              "path": ["exceptions", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Dashboard Metrics",
+      "item": [
+        {
+          "name": "Get Operational Dashboard KPIs",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/dashboard/metrics",
+              "host": ["{{base_url}}"],
+              "path": ["dashboard", "metrics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 In-App Notifications",
+      "item": [
+        {
+          "name": "List User Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["notifications"]
+            }
+          }
+        },
+        {
+          "name": "Mark Specific Notification As Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/1/read",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "1", "read"]
+            }
+          }
+        },
+        {
+          "name": "Mark All Notifications As Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/mark-all-read",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "mark-all-read"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Master Carriers",
+      "item": [
+        {
+          "name": "List Master Carriers",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/carriers",
+              "host": ["{{base_url}}"],
+              "path": ["carriers"]
+            }
+          }
+        },
+        {
+          "name": "Create Carrier (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Hapag-Lloyd Logistics\",\n  \"code\": \"HAPAG\",\n  \"service_type\": \"SEA_FREIGHT\",\n  \"contact_email\": \"support@hapag-lloyd.com\",\n  \"contact_phone\": \"+49-40-30010\",\n  \"website\": \"https://www.hapag-lloyd.com\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/carriers",
+              "host": ["{{base_url}}"],
+              "path": ["carriers"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Master Locations",
+      "item": [
+        {
+          "name": "List Master Locations",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/locations",
+              "host": ["{{base_url}}"],
+              "path": ["locations"]
+            }
+          }
+        },
+        {
+          "name": "Create Location (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Port of Rotterdam\",\n  \"code\": \"NLRTM\",\n  \"country\": \"Netherlands\",\n  \"country_code\": \"NL\",\n  \"city\": \"Rotterdam\",\n  \"latitude\": 51.9054000,\n  \"longitude\": 4.4666000,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/locations",
+              "host": ["{{base_url}}"],
+              "path": ["locations"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
