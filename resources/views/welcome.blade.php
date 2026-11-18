@@ -214,7 +214,7 @@
 
                         <!-- Leaflet Canvas Container -->
                         <div class="relative w-full rounded-2xl overflow-hidden border border-slate-200 shadow-inner">
-                            <div id="homepage-map" class="w-full h-[460px] sm:h-[540px] z-0"></div>
+                            <div id="homepage-map" style="height: 480px; width: 100%; min-height: 400px;" class="w-full z-0"></div>
                         </div>
 
                         <!-- Map Legend & Attribution (Slide 09 Compliance) -->
