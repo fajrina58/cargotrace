@@ -44,7 +44,6 @@ Comprehensive technical specifications and verified deliverables are available i
 - [docs/use-cases.md](file:///c:/xampp/htdocs/cargotrace/docs/use-cases.md) &mdash; Detailed use cases and RBAC permission matrix.
 - [docs/API.md](file:///c:/xampp/htdocs/cargotrace/docs/API.md) &mdash; Complete REST API endpoint reference and JSON schemas.
 - [docs/postman/cargotrace_collection.json](file:///c:/xampp/htdocs/cargotrace/docs/postman/cargotrace_collection.json) &mdash; Production-ready Postman collection with auto-token script.
-- [docs/interview_guide.md](file:///c:/xampp/htdocs/cargotrace/docs/interview_guide.md) &mdash; Code ownership defense cheat sheet for lecturer examination (Slide 19).
 - [docs/test_evidence.md](file:///c:/xampp/htdocs/cargotrace/docs/test_evidence.md) &mdash; Test execution evidence verifying 99 passing tests (422 assertions).
 
 ---
