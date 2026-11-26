@@ -38,7 +38,6 @@
 ## 3. Project Documentation
 
 Comprehensive technical specifications and verified deliverables are available in the [`docs/`](file:///c:/xampp/htdocs/cargotrace/docs) directory:
-- [docs/brief.md](file:///c:/xampp/htdocs/cargotrace/docs/brief.md) &mdash; Lecturer's 25-slide project brief specification.
 - [docs/ERD.md](file:///c:/xampp/htdocs/cargotrace/docs/ERD.md) &mdash; Complete database design, data dictionary for 11 tables, and constraint mapping.
 - [docs/architecture.md](file:///c:/xampp/htdocs/cargotrace/docs/architecture.md) &mdash; Multi-tier service layer architecture and external API strategy.
 - [docs/use-cases.md](file:///c:/xampp/htdocs/cargotrace/docs/use-cases.md) &mdash; Detailed use cases and RBAC permission matrix.

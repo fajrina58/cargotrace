@@ -1,6 +1,6 @@
 # Entity Relationship Diagram (ERD) & Data Model — CargoTrace
 
-Dokumen ini merupakan spesifikasi arsitektur data lengkap untuk platform **CargoTrace (Global Shipment Visibility & Tracking Platform)**, yang disusun mengacu pada seluruh kebutuhan pada [brief dosen (docs/brief.md)](file:///c:/xampp/htdocs/cargotrace/docs/brief.md).
+Dokumen ini merupakan spesifikasi arsitektur data lengkap untuk platform **CargoTrace (Global Shipment Visibility & Tracking Platform)**, yang disusun mengacu pada seluruh kebutuhan spesifikasi sistem.
 
 ---
 

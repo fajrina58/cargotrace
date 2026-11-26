@@ -1,6 +1,6 @@
 # Use Case & Role Permission Specification — CargoTrace
 
-Dokumen ini mendefinisikan spesifikasi aktor (*roles*), matriks hak akses (*permissions matrix*), dan skenario *use case* fungsional platform **CargoTrace (Global Shipment Visibility & Tracking Platform)** mengacu pada [brief dosen (docs/brief.md)](file:///c:/xampp/htdocs/cargotrace/docs/brief.md) (khususnya Slide 05, 06, 07, 08, 10, dan 13).
+Dokumen ini mendefinisikan spesifikasi aktor (*roles*), matriks hak akses (*permissions matrix*), dan skenario *use case* fungsional platform **CargoTrace (Global Shipment Visibility & Tracking Platform)** mengacu pada kebutuhan sistem logistik global.
 
 ---
 

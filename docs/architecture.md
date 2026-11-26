@@ -1,6 +1,6 @@
 # Software Architecture & Engineering Guideline — CargoTrace
 
-Dokumen ini merupakan panduan arsitektur perangkat lunak untuk platform **CargoTrace (Global Shipment Visibility & Tracking Platform)**, yang disusun berpatokan pada instruksi [brief dosen (docs/brief.md)](file:///c:/xampp/htdocs/cargotrace/docs/brief.md) (Slide 14, 15, dan 16).
+Dokumen ini merupakan panduan arsitektur perangkat lunak untuk platform **CargoTrace (Global Shipment Visibility & Tracking Platform)**, yang disusun berpatokan pada spesifikasi teknis sistem kargo maritim global.
 
 ---
 
