@@ -1,3 +1,80 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ========================================================
+   GLOBAL OCEAN BLUE LIGHT THEME (Slide 10 & Maritime UI)
+   ======================================================== */
+
+/* 1. Base Ocean Gradient Background */
+.ocean-theme-bg {
+    background-color: #EAF4F8;
+    background-image: linear-gradient(180deg, #F0F8FF 0%, #EAF4F8 45%, #E1F0F7 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+}
+
+/* 2. Subtle Ocean Waves Topographic Pattern Layer */
+.ocean-waves-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url('/images/ocean-waves-pattern.svg');
+    background-repeat: repeat;
+    background-size: 1200px auto;
+    opacity: 0.40; /* Requirement: opacity 0.35 - 0.45 */
+}
+
+/* 3. Global Cards & Container Consistency */
+/* Enforces #FFFFFF clean white card background with #BAE6FD ice blue border across all pages */
+.ocean-theme-bg .bg-white {
+    background-color: #FFFFFF !important;
+}
+
+.ocean-theme-bg .border-gray-100,
+.ocean-theme-bg .border-gray-200 {
+    border-color: #BAE6FD !important;
+}
+
+.ocean-theme-bg .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+.ocean-theme-bg .divide-gray-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #BAE6FD !important;
+}
+
+/* Soft ocean card elevation shadow */
+.ocean-theme-bg .shadow-sm,
+.ocean-theme-bg .shadow {
+    box-shadow: 0 4px 18px -2px rgba(186, 230, 253, 0.45), 0 1px 3px 0 rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Ocean maritime buttons & links transition */
+.ocean-theme-bg .bg-indigo-600 {
+    background-color: #0284C7 !important;
+}
+
+.ocean-theme-bg .bg-indigo-600:hover,
+.ocean-theme-bg .hover\:bg-indigo-700:hover {
+    background-color: #0369A1 !important;
+}
+
+.ocean-theme-bg .text-indigo-600 {
+    color: #0284C7 !important;
+}
+
+.ocean-theme-bg .focus\:ring-indigo-500:focus {
+    --tw-ring-color: #0284C7 !important;
+    border-color: #0284C7 !important;
+}
+
+.ocean-theme-bg input:focus,
+.ocean-theme-bg select:focus,
+.ocean-theme-bg textarea:focus {
+    border-color: #0284C7 !important;
+    --tw-ring-color: rgba(2, 132, 199, 0.25) !important;
+}

@@ -38,9 +38,9 @@
                 
                 <!-- Logo & Brand Row (Without 'UAS') -->
                 <div class="flex items-center justify-center space-x-3 mb-5">
-                    <img src="{{ asset('images/globe-avatar.png') }}" alt="CargoTrace Logo" class="w-10 h-10 object-contain drop-shadow-md">
+                    <img src="{{ asset('images/logo-icon.png') }}" alt="CargoTrace Logo" class="w-10 h-10 object-contain drop-shadow-md">
                     <div class="text-left">
-                        <div class="text-xl font-extrabold text-[#0B1B3D] tracking-tight leading-none">CargoTrace</div>
+                        <div class="text-xl font-extrabold text-[#0B1B3D] tracking-tight leading-none">Cargo<span class="text-[#00A3FF]">Trace</span></div>
                         <div class="text-[11px] text-slate-500 font-semibold tracking-normal mt-1">Global Shipment Visibility</div>
                     </div>
                 </div>

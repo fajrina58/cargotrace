@@ -8,13 +8,10 @@
                 <p class="text-xs text-gray-500 mt-1">Real-time database aggregated metrics &bull; Slide 10 compliance</p>
             </div>
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1 text-xs font-semibold rounded-full uppercase tracking-wider
-                    @if(Auth::user()->isAdmin()) bg-red-100 text-red-800 border border-red-200
-                    @elseif(Auth::user()->isOperator()) bg-blue-100 text-blue-800 border border-blue-200
-                    @else bg-green-100 text-green-800 border border-green-200 @endif">
-                    Role: {{ Auth::user()->role->value }}
+                <span class="px-3 py-1 text-xs font-bold rounded-md uppercase tracking-wider bg-[#BAE6FD]/50 text-[#0369A1] border border-[#7DD3FC]">
+                    ROLE: {{ Auth::user()->role->value }}
                 </span>
-                <a href="{{ route('shipments.index') }}" class="inline-flex items-center px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded shadow-sm transition">
+                <a href="{{ route('shipments.index') }}" class="inline-flex items-center px-3.5 py-1.5 bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold rounded-md shadow-sm transition">
                     View All Shipments &rarr;
                 </a>
             </div>

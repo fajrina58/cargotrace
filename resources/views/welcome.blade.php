@@ -41,9 +41,9 @@
                 
                 <!-- Brand / Logo -->
                 <div class="flex items-center space-x-3">
-                    <img src="{{ asset('images/logo-icon.png') }}" alt="CargoTrace Logo" class="w-9 h-9 rounded-xl shadow-sm object-cover">
+                    <img src="{{ asset('images/logo-icon.png') }}" alt="CargoTrace Logo" class="w-9 h-9 object-contain">
                     <div class="flex items-baseline space-x-2">
-                        <span class="text-xl font-extrabold text-[#0B1B3D] tracking-tight">CargoTrace</span>
+                        <span class="text-xl font-extrabold text-[#0B1B3D] tracking-tight">Cargo<span class="text-[#00A3FF]">Trace</span></span>
                         <span class="text-sky-300 font-bold">&bull;</span>
                         <span class="hidden sm:inline-block text-xs md:text-sm font-medium text-slate-500">Global Shipment Visibility</span>
                     </div>

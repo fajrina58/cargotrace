@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="700" viewBox="0 0 1440 700" fill="none">
+  <!-- Ocean Wave Topographic Contours (Color: #CBE4F0, Opacity: 0.40) -->
+  <g stroke="#CBE4F0" stroke-width="1.6" fill="none" opacity="0.40" stroke-linecap="round">
+    <!-- Flowing Wave Contour 1 -->
+    <path d="M0 50 C 240 10, 480 90, 720 50 C 960 10, 1200 90, 1440 50" />
+    <path d="M0 110 C 280 60, 520 160, 800 110 C 1080 60, 1280 150, 1440 110" />
+    <path d="M0 180 C 200 230, 480 140, 720 180 C 960 220, 1240 130, 1440 180" />
+    
+    <!-- Flowing Wave Contour 2 -->
+    <path d="M0 260 C 320 200, 600 320, 920 260 C 1140 210, 1320 290, 1440 260" />
+    <path d="M0 340 C 240 390, 520 300, 760 340 C 1000 380, 1240 290, 1440 340" />
+    <path d="M0 420 C 300 360, 580 480, 880 420 C 1120 370, 1320 460, 1440 420" />
+    
+    <!-- Flowing Wave Contour 3 -->
+    <path d="M0 500 C 220 560, 520 450, 760 500 C 1000 550, 1260 450, 1440 500" />
+    <path d="M0 580 C 320 520, 600 640, 920 580 C 1160 530, 1320 620, 1440 580" />
+    <path d="M0 650 C 240 700, 500 610, 740 650 C 980 690, 1220 610, 1440 650" />
+
+    <!-- Subtle Harmonic Dashed Lines -->
+    <path d="M0 80 C 360 130, 640 40, 1000 80 C 1200 100, 1340 60, 1440 80" stroke-dasharray="8 6" opacity="0.65" />
+    <path d="M0 300 C 300 250, 680 340, 1040 300 C 1220 270, 1360 320, 1440 300" stroke-dasharray="8 6" opacity="0.65" />
+    <path d="M0 540 C 340 490, 660 590, 1020 540 C 1220 510, 1360 560, 1440 540" stroke-dasharray="8 6" opacity="0.65" />
+  </g>
+</svg>
