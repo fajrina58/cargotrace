@@ -324,15 +324,39 @@
 
                 // Center view around Indian Ocean / Maritime Silk Route
                 const map = L.map('homepage-map', {
-                    scrollWheelZoom: false,
+                    scrollWheelZoom: true,
                     zoomControl: true
                 }).setView([15.0, 75.0], 3);
 
-                // Add OpenStreetMap tile layer (Slide 09 compliance)
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 18,
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                }).addTo(map);
+                // Google Maps Roadmap Layer (Full city and street visibility)
+                const googleRoadmap = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                    maxZoom: 20,
+                    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                    attribution: '&copy; <a href="https://maps.google.com" target="_blank">Google Maps</a>'
+                });
+
+                // Google Satellite Hybrid Layer
+                const googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+                    maxZoom: 20,
+                    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                    attribution: '&copy; <a href="https://maps.google.com" target="_blank">Google Maps</a>'
+                });
+
+                // OpenStreetMap Layer
+                const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                });
+
+                // Default to Google Maps
+                googleRoadmap.addTo(map);
+
+                // Add interactive layer switcher
+                L.control.layers({
+                    "Google Maps": googleRoadmap,
+                    "Google Satellite": googleHybrid,
+                    "OpenStreetMap": osmLayer
+                }, null, { position: 'topright' }).addTo(map);
 
                 // 1. Logistics Hubs Data (From Database)
                 const ports = [

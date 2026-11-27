@@ -711,13 +711,40 @@
                 initialLon = mapData.origin.longitude;
             }
 
-            const map = L.map('cargotrace-map').setView([initialLat, initialLon], initialZoom);
+            const map = L.map('cargotrace-map', {
+                scrollWheelZoom: true,
+                zoomControl: true
+            }).setView([initialLat, initialLon], initialZoom);
 
-            // Add OpenStreetMap tile layer with attribution (Slide 09 compliance)
-            L.tileLayer(mapData.tile_layer.url, {
-                maxZoom: 18,
-                attribution: mapData.tile_layer.attribution
-            }).addTo(map);
+            // Google Maps Roadmap Layer
+            const googleRoadmap = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                maxZoom: 20,
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                attribution: '&copy; <a href="https://maps.google.com" target="_blank">Google Maps</a>'
+            });
+
+            // Google Satellite Hybrid Layer
+            const googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+                maxZoom: 20,
+                subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                attribution: '&copy; <a href="https://maps.google.com" target="_blank">Google Maps</a>'
+            });
+
+            // OpenStreetMap Layer
+            const osmLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap'
+            });
+
+            // Default to Google Maps
+            googleRoadmap.addTo(map);
+
+            // Layer Switcher
+            L.control.layers({
+                "Google Maps": googleRoadmap,
+                "Google Satellite": googleHybrid,
+                "OpenStreetMap": osmLayer
+            }, null, { position: 'topright' }).addTo(map);
 
             const allPoints = [];
 

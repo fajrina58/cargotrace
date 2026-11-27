@@ -495,18 +495,36 @@
                 });
             }
 
-            // 2. Global Fleet Map (Leaflet.js Engine)
+            // 2. Global Fleet Map (Google Maps Engine with Leaflet)
             const mapElem = document.getElementById('dashboard-map');
             if (mapElem && window.L) {
                 const dashMap = L.map('dashboard-map', {
-                    scrollWheelZoom: false,
+                    scrollWheelZoom: true,
                     zoomControl: true,
                     attributionControl: false
                 }).setView([20.0, 70.0], 2);
 
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 18,
-                }).addTo(dashMap);
+                // Google Maps Roadmap Layer
+                const googleRoadmap = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                    maxZoom: 20,
+                    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                    attribution: '&copy; Google Maps'
+                });
+
+                // Google Satellite Hybrid Layer
+                const googleHybrid = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+                    maxZoom: 20,
+                    subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+                    attribution: '&copy; Google Maps'
+                });
+
+                googleRoadmap.addTo(dashMap);
+
+                // Add quick layer switcher in top-right
+                L.control.layers({
+                    "Google Maps": googleRoadmap,
+                    "Satellite": googleHybrid
+                }, null, { position: 'topright' }).addTo(dashMap);
 
                 // Hubs & Vessel Coordinates
                 const locations = [

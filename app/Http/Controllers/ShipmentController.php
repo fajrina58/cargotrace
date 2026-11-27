@@ -131,8 +131,10 @@ class ShipmentController extends Controller
             'checkpoints' => $checkpoints,
             'route_coordinates' => $routeCoordinates,
             'tile_layer' => [
-                'url' => 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-                'attribution' => '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                'url' => 'https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                'subdomains' => ['mt0', 'mt1', 'mt2', 'mt3'],
+                'max_zoom' => 20,
+                'attribution' => '&copy; <a href="https://maps.google.com" target="_blank">Google Maps</a>',
             ],
         ];
 
