@@ -8,7 +8,7 @@
         <title>CargoTrace • Global Shipment Visibility & Tracking Platform</title>
 
         <!-- Favicon -->
-        <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('images/cargotrace-logo-clean.png') }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -33,52 +33,57 @@
             }
         </style>
     </head>
-    <body class="bg-gradient-to-b from-[#E7F3FA] via-[#EDF7FC] to-[#DCEEF8] min-h-screen text-slate-800 antialiased flex flex-col justify-between selection:bg-blue-500 selection:text-white relative overflow-x-hidden">
+    <body class="bg-gradient-to-b from-[#D8E9FD] via-[#EAF3FC] to-[#F4F9FF] min-h-screen text-slate-800 antialiased flex flex-col justify-between selection:bg-[#087BFA] selection:text-white relative overflow-x-hidden">
+
+        <!-- Decorative Floating Glowing Elements & Cloud Shapes (Prompt Section 6) -->
+        <div class="absolute -top-20 -left-20 w-[420px] h-[420px] bg-white/70 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute top-1/4 right-0 w-[550px] h-[550px] bg-[#009EFF]/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" aria-hidden="true"></div>
+        <div class="absolute top-2/3 left-1/4 w-80 h-80 bg-[#32C5E8]/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
 
         <!-- Top Header & Floating Capsule Navigation Bar -->
         <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 sticky top-0 z-50">
-            <div class="bg-white/90 backdrop-blur-xl rounded-full px-5 sm:px-7 py-3 border border-white/80 shadow-[0_10px_35px_-5px_rgba(2,132,199,0.12)] flex items-center justify-between">
+            <div class="bg-white/80 backdrop-blur-xl rounded-full px-5 sm:px-7 py-3 border border-white/90 shadow-[0_12px_30px_-8px_rgba(8,123,250,0.1)] flex items-center justify-between transition-all duration-300">
                 
                 <!-- Left Brand & Navigation Links -->
                 <div class="flex items-center">
-                    <a href="{{ url('/') }}" class="flex items-center gap-2 group">
-                        <img src="{{ asset('images/logo-icon.png') }}" alt="CargoTrace Logo" class="w-8 h-8 object-contain">
-                        <span class="text-xl font-black text-[#0B1B3D] tracking-tight">Cargo<span class="text-[#00A3FF]">Trace</span></span>
+                    <a href="{{ url('/') }}" class="flex items-center gap-2.5 group">
+                        <img src="{{ asset('images/cargotrace-logo-clean.png') }}" alt="CargoTrace Logo" class="w-8 h-8 object-contain transform group-hover:scale-105 transition-transform duration-300">
+                        <span class="text-xl font-extrabold text-[#10234D] tracking-tight">CargoTrace</span>
                     </a>
                     
-                    <div class="h-5 w-[1px] bg-slate-200 mx-5 hidden md:block"></div>
+                    <div class="h-4 w-[1px] bg-slate-300 mx-5 hidden md:block"></div>
 
                     <!-- Navigation Links -->
                     <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-700">
-                        <a href="#features" class="hover:text-blue-600 transition">Features</a>
-                        <a href="#live-map" class="hover:text-blue-600 transition flex items-center gap-1.5">
+                        <a href="#features" class="hover:text-[#087BFA] transition-colors">Features</a>
+                        <a href="#live-map" class="hover:text-[#087BFA] transition-colors flex items-center gap-1.5">
                             <span>Live Radar Map</span>
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-[#26C6A0] shadow-[0_0_8px_#26C6A0] animate-pulse"></span>
                         </a>
-                        <a href="{{ url('/docs/API.md') }}" target="_blank" class="hover:text-blue-600 transition">API &amp; Docs</a>
-                        <a href="#about" class="hover:text-blue-600 transition">About Platform</a>
+                        <a href="{{ url('/docs/API.md') }}" target="_blank" class="hover:text-[#087BFA] transition-colors">API &amp; Docs</a>
+                        <a href="#about" class="hover:text-[#087BFA] transition-colors">About Platform</a>
                     </nav>
                 </div>
 
                 <!-- Right Actions -->
                 <div class="flex items-center space-x-3 sm:space-x-4">
                     <!-- Sun / Theme Pill -->
-                    <button type="button" aria-label="Theme mode" class="w-9 h-9 rounded-full bg-slate-50 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-blue-600 shadow-sm transition">
-                        <svg class="w-4 h-4 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+                    <button type="button" aria-label="Theme mode" class="w-9 h-9 rounded-full bg-white/90 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-[#087BFA] shadow-sm transition">
+                        <svg class="w-4 h-4 text-[#009EFF]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
                     </button>
 
                     @if (Route::has('login'))
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#00A3FF] hover:from-blue-600 hover:to-sky-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-500/25 transition">
+                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(8,123,250,0.35)] hover:shadow-[0_8px_25px_rgba(8,123,250,0.45)] transition transform hover:-translate-y-0.5">
                                 <span>Dashboard &rarr;</span>
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="text-sm font-bold text-slate-800 hover:text-blue-600 px-3 py-1.5 transition">
+                            <a href="{{ route('login') }}" class="text-sm font-bold text-[#10234D] hover:text-[#087BFA] px-2 transition">
                                 Log In
                             </a>
 
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="inline-flex items-center gap-1 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0066FF] to-[#00A3FF] hover:from-blue-600 hover:to-sky-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-blue-500/25 transition transform hover:-translate-y-0.5">
+                                <a href="{{ route('register') }}" class="inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(8,123,250,0.35)] hover:shadow-[0_8px_25px_rgba(8,123,250,0.45)] transition transform hover:-translate-y-0.5">
                                     <span>Register &rarr;</span>
                                 </a>
                             @endif
@@ -89,23 +94,23 @@
         </header>
 
         <!-- Hero Section -->
-        <main class="flex-grow">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12 lg:pt-10 lg:pb-16">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <main class="flex-grow relative z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 lg:pt-8 lg:pb-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
                     
                     <!-- Left Hero Content -->
                     <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10">
                         
                         <!-- Project Badge -->
-                        <div class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-sky-100/80 text-sky-700 border border-sky-200/90 shadow-sm">
-                            <svg class="w-3.5 h-3.5 mr-1.5 text-blue-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-[#EAF5FF] text-[#087BFA] border border-[#BAE6FD] shadow-sm">
+                            <svg class="w-3.5 h-3.5 text-[#087BFA]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
                             <span>FINAL PROJECT &bull; WEB PROGRAMMING 2</span>
                         </div>
 
                         <!-- Main Headline -->
-                        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-black text-[#0B1B3D] tracking-tight leading-[1.12]">
+                        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-black text-[#10234D] tracking-tight leading-[1.12]">
                             Global Shipment Visibility<br class="hidden sm:inline" />
-                            &amp; <span class="text-[#0066FF]">Tracking</span> Platform
+                            &amp; <span class="relative inline-block text-[#087BFA]">Tracking</span> Platform
                         </h1>
 
                         <!-- Subtitle -->
@@ -115,16 +120,16 @@
 
                         <!-- Long Capsule Search Bar -->
                         <div class="pt-2 max-w-xl mx-auto lg:mx-0">
-                            <form action="{{ route('shipments.index') }}" method="GET" class="w-full bg-white/95 backdrop-blur-md rounded-full shadow-[0_12px_35px_-8px_rgba(2,132,199,0.18)] border border-white p-1.5 flex items-center transition hover:shadow-[0_15px_40px_-5px_rgba(2,132,199,0.22)]">
+                            <form action="{{ route('shipments.index') }}" method="GET" class="w-full bg-white/95 backdrop-blur-md rounded-full shadow-[0_12px_35px_-8px_rgba(8,123,250,0.18)] border border-white p-1.5 flex items-center transition hover:shadow-[0_18px_40px_-5px_rgba(8,123,250,0.25)]">
                                 <div class="pl-4 pr-2 text-slate-400 flex items-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                    <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                 </div>
                                 <input type="text"
                                        name="search"
                                        placeholder="Enter Shipment or Reference Number (e.g., TRK-123456)"
                                        class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium py-2">
                                 <button type="submit"
-                                        class="inline-flex items-center gap-1.5 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#0066FF] to-[#00A3FF] hover:from-blue-600 hover:to-sky-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/30 transition shrink-0 transform hover:scale-[1.02]">
+                                        class="inline-flex items-center gap-1.5 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] hover:from-[#076edc] hover:to-[#008be0] text-white text-xs sm:text-sm font-bold shadow-[0_8px_20px_rgba(8,123,250,0.3)] transition shrink-0 transform hover:scale-[1.02]">
                                     <svg class="w-4 h-4 transform -rotate-45" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
                                     <span>Track Cargo &rarr;</span>
                                 </button>
@@ -134,105 +139,112 @@
                         <!-- 3 Trust / Feature Badges -->
                         <div class="flex items-center justify-center lg:justify-start flex-wrap gap-4 text-xs font-semibold text-slate-700 pt-1">
                             <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
+                                <svg class="w-3.5 h-3.5 text-[#087BFA]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
                                 Real-Time Updates
                             </span>
                             <span class="text-slate-300">|</span>
                             <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                                <svg class="w-3.5 h-3.5 text-[#26C6A0]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
                                 Secure &amp; Reliable
                             </span>
                             <span class="text-slate-300">|</span>
                             <span class="flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-width="2" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                                <svg class="w-3.5 h-3.5 text-[#32C5E8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-width="2" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                                 Worldwide Coverage
                             </span>
                         </div>
                     </div>
 
-                    <!-- Right Hero Visual (3D Isometric Realistic Artwork) -->
+                    <!-- Right Hero Visual (3D Soft Illustration) -->
                     <div class="lg:col-span-5 flex justify-center lg:justify-end">
                         <div class="relative w-full max-w-xl lg:max-w-none">
+                            <!-- Soft Glow Aura behind 3D artwork -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#32C5E8]/30 via-[#087BFA]/25 to-transparent rounded-full blur-3xl transform scale-105 pointer-events-none animate-pulse-glow"></div>
                             <img src="{{ asset('images/hero-cargotrace-3d.png') }}"
                                  alt="CargoTrace 3D Logistics Visualization"
-                                 class="w-full h-auto object-contain drop-shadow-2xl transform hover:scale-[1.01] transition duration-500">
+                                 class="relative w-full h-auto object-contain drop-shadow-[0_15px_30px_rgba(8,123,250,0.18)] animate-float-slow">
                         </div>
                     </div>
                 </div>
 
-                <!-- 4 Bottom Feature Cards Grid (Slide 09, Slide 10, Slide 12) -->
-                <div id="features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-10 sm:pt-14">
+                <!-- 4 Bottom Feature Cards Grid (Prompt Section 5) -->
+                <div id="features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-10 sm:pt-14 relative z-10">
                     
                     <!-- Card 1: Live Radar Map -->
-                    <a href="#live-map" class="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(2,132,199,0.1)] border border-white/80 hover:shadow-xl hover:border-sky-300 transition duration-200 flex items-center justify-between group">
+                    <a href="#live-map" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
                         <div class="flex items-center space-x-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0 text-sky-600">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#087BFA] group-hover:scale-110 transition-transform duration-300">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition">Live Radar Map</h3>
+                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Live Radar Map</h3>
                                 <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Monitor shipments in real-time across the globe.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 shrink-0 ml-2 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#087BFA] shrink-0 ml-2 group-hover:bg-[#087BFA] group-hover:text-white transition-all duration-300 shadow-sm">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                     <!-- Card 2: Track Timeline -->
-                    <a href="{{ route('shipments.index') }}" class="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(2,132,199,0.1)] border border-white/80 hover:shadow-xl hover:border-sky-300 transition duration-200 flex items-center justify-between group">
+                    <a href="{{ route('shipments.index') }}" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
                         <div class="flex items-center space-x-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0 text-blue-600">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#009EFF] group-hover:scale-110 transition-transform duration-300">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" stroke-width="2"/><circle cx="18" cy="6" r="3" stroke-width="2"/><circle cx="18" cy="18" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition">Track Timeline</h3>
+                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Track Timeline</h3>
                                 <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">View detailed shipment progress and history.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 ml-2 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#009EFF] shrink-0 ml-2 group-hover:bg-[#009EFF] group-hover:text-white transition-all duration-300 shadow-sm">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                     <!-- Card 3: Exception Alerts -->
-                    <a href="{{ route('shipments.index') }}" class="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(2,132,199,0.1)] border border-white/80 hover:shadow-xl hover:border-sky-300 transition duration-200 flex items-center justify-between group">
+                    <a href="{{ route('shipments.index') }}" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
                         <div class="flex items-center space-x-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center shrink-0 text-cyan-600">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#087BFA] group-hover:scale-110 transition-transform duration-300">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition">Exception Alerts</h3>
+                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Exception Alerts</h3>
                                 <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Get notified of any shipment issues.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-cyan-50 border border-cyan-100 flex items-center justify-center text-cyan-600 shrink-0 ml-2 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#087BFA] shrink-0 ml-2 group-hover:bg-[#087BFA] group-hover:text-white transition-all duration-300 shadow-sm">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                     <!-- Card 4: Powerful API -->
-                    <a href="{{ url('/docs/API.md') }}" target="_blank" class="bg-white/95 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_10px_25px_-5px_rgba(2,132,199,0.1)] border border-white/80 hover:shadow-xl hover:border-sky-300 transition duration-200 flex items-center justify-between group">
+                    <a href="{{ url('/docs/API.md') }}" target="_blank" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
                         <div class="flex items-center space-x-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0 text-indigo-600">
+                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#009EFF] group-hover:scale-110 transition-transform duration-300">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition">Powerful API</h3>
+                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Powerful API</h3>
                                 <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Integrate with your system with ease.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 shrink-0 ml-2 group-hover:bg-blue-600 group-hover:text-white transition">
+                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#009EFF] shrink-0 ml-2 group-hover:bg-[#009EFF] group-hover:text-white transition-all duration-300 shadow-sm">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                 </div>
 
+                <!-- Flowing Organic Decorative Waves (Prompt Section 6) -->
+                <div class="w-full mt-10 overflow-hidden pointer-events-none -mb-6">
+                    <img src="{{ asset('images/decorative-waves.svg') }}" alt="Wave ornament" class="w-full h-auto max-h-24 object-cover object-top opacity-80">
+                </div>
+
                 <!-- ════════════════════════════════════════════════════════════════ -->
                 <!-- LIVE GLOBAL CARGO FLEET & INTERACTIVE ROUTE MAP (Slide 09) -->
                 <!-- ════════════════════════════════════════════════════════════════ -->
-                <section id="live-map" class="mt-16 pt-6">
+                <section id="live-map" class="mt-14 pt-4">
                     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-xl shadow-sky-900/5">
                         
                         <!-- Map Header -->
@@ -242,7 +254,7 @@
                                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-2"></span>
                                     <span>Live Transit Radar &bull; Slide 09</span>
                                 </div>
-                                <h2 class="text-2xl sm:text-3xl font-black text-[#0B1B3D] tracking-tight">
+                                <h2 class="text-2xl sm:text-3xl font-black text-[#10234D] tracking-tight">
                                     Interactive Global Fleet &amp; Route Map
                                 </h2>
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
@@ -399,9 +411,9 @@
                             <span style="display:inline-block; font-size: 10px; font-weight: 700; color: ${port.color}; background: #f0f7ff; padding: 2px 8px; border-radius: 9999px; margin-bottom: 4px;">
                                 [${port.code}] ${port.type.toUpperCase()}
                             </span>
-                            <div style="font-size: 13px; font-weight: 800; color: #0B1B3D;">${port.name}</div>
+                            <div style="font-size: 13px; font-weight: 800; color: #10234D;">${port.name}</div>
                             <div style="font-size: 11px; color: #64748b; margin-top: 2px;">${port.city}, ${port.country}</div>
-                            <div style="font-size: 11px; color: #0284c7; font-weight: 600; margin-top: 4px;">Role: ${port.role}</div>
+                            <div style="font-size: 11px; color: #087BFA; font-weight: 600; margin-top: 4px;">Role: ${port.role}</div>
                         </div>
                     `);
                 });
@@ -422,7 +434,7 @@
                 ];
 
                 L.polyline(routeEurope, {
-                    color: '#00A3FF',
+                    color: '#087BFA',
                     weight: 3,
                     opacity: 0.85,
                     dashArray: '6, 8',
@@ -486,13 +498,12 @@
                 ];
 
                 activeVessels.forEach(vessel => {
-                    // Custom HTML Icon for Vessel
                     const shipIcon = L.divIcon({
                         className: 'vessel-marker',
                         html: `
-                            <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #00A3FF; border: 2.5px solid #ffffff; border-radius: 9999px; box-shadow: 0 4px 12px rgba(0, 163, 255, 0.45); cursor: pointer;">
+                            <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; background: #087BFA; border: 2.5px solid #ffffff; border-radius: 9999px; box-shadow: 0 4px 12px rgba(8, 123, 250, 0.45); cursor: pointer;">
                                 <span style="font-size: 15px; line-height: 1;">${vessel.icon}</span>
-                                <span style="position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; background: #10b981; border: 2px solid #ffffff; border-radius: 9999px;"></span>
+                                <span style="position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; background: #26C6A0; border: 2px solid #ffffff; border-radius: 9999px;"></span>
                             </div>
                         `,
                         iconSize: [34, 34],
@@ -507,18 +518,18 @@
                                 <span style="font-size: 9px; font-weight: 800; background: #e0f2fe; color: #0369a1; padding: 2px 6px; border-radius: 6px;">
                                     ${vessel.status}
                                 </span>
-                                <span style="font-size: 10px; font-weight: 700; color: #10b981;">
+                                <span style="font-size: 10px; font-weight: 700; color: #26C6A0;">
                                     ${vessel.speed}
                                 </span>
                             </div>
-                            <div style="font-size: 13px; font-weight: 800; color: #0B1B3D;">${vessel.name}</div>
-                            <div style="font-size: 11px; font-mono; color: #0284c7; font-weight: 600;">Tracking: ${vessel.shipment}</div>
+                            <div style="font-size: 13px; font-weight: 800; color: #10234D;">${vessel.name}</div>
+                            <div style="font-size: 11px; font-mono; color: #087BFA; font-weight: 600;">Tracking: ${vessel.shipment}</div>
                             <div style="font-size: 11px; color: #475569; margin-top: 4px;"><strong>Carrier:</strong> ${vessel.carrier}</div>
                             <div style="font-size: 11px; color: #475569;"><strong>Cargo:</strong> ${vessel.cargo}</div>
                             <div style="font-size: 11px; color: #475569;"><strong>Destination:</strong> ${vessel.destination}</div>
                             <div style="margin-top: 8px; padding-top: 6px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
                                 <span style="font-size: 10px; color: #16a34a; font-weight: 600;">&bull; ${vessel.delay}</span>
-                                <a href="{{ route('login') }}" style="font-size: 10px; font-weight: 700; color: #00A3FF; text-decoration: none;">Track &rarr;</a>
+                                <a href="{{ route('login') }}" style="font-size: 10px; font-weight: 700; color: #087BFA; text-decoration: none;">Track &rarr;</a>
                             </div>
                         </div>
                     `);

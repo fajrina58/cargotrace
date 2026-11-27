@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" fill="none" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="waveLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#32C5E8" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#009EFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#087BFA" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="waveDeep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#087BFA" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#009EFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#32C5E8" stop-opacity="0.60"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Wave 1 -->
+  <path d="M0,140 C280,210 440,90 760,130 C1080,170 1280,100 1440,120 L1440,280 L0,280 Z" fill="url(#waveLight)" />
+  <!-- Foreground Wave 2 -->
+  <path d="M0,170 C340,110 580,220 920,160 C1160,120 1340,180 1440,150 L1440,280 L0,280 Z" fill="url(#waveDeep)" />
+</svg>
