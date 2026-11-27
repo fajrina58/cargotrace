@@ -5,10 +5,10 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="CargoTrace — Global Shipment Visibility & Tracking Platform. Monitor end-to-end cargo milestones, route timelines, and real-time operational exceptions.">
 
-        <title>CargoTrace • Global Shipment Visibility & Tracking Platform</title>
+        <title>UASCargoTrace • Global Shipment Visibility & Tracking Platform</title>
 
         <!-- Favicon -->
-        <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
+        <link rel="icon" type="image/png" href="{{ asset('images/uas-globe.png') }}">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -40,24 +40,21 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
                 
                 <!-- Brand / Logo -->
-                <div class="flex items-center space-x-3">
-                    <img src="{{ asset('images/logo-icon.png') }}" alt="CargoTrace Logo" class="w-9 h-9 object-contain">
-                    <div class="flex items-baseline space-x-2">
-                        <span class="text-xl font-extrabold text-[#0B1B3D] tracking-tight">Cargo<span class="text-[#00A3FF]">Trace</span></span>
-                        <span class="text-sky-300 font-bold">&bull;</span>
-                        <span class="hidden sm:inline-block text-xs md:text-sm font-medium text-slate-500">Global Shipment Visibility</span>
+                <div class="flex items-center space-x-2.5">
+                    <img src="{{ asset('images/uas-globe.png') }}" alt="UASCargoTrace Logo" class="w-8 h-8 object-contain">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xl font-extrabold text-[#0B1B3D] tracking-tight">UASCargoTrace</span>
+                        <span class="text-slate-400 font-bold">&bull;</span>
+                        <span class="hidden sm:inline-block text-sm font-medium text-slate-500">Global Shipment Visibility</span>
                     </div>
                 </div>
 
                 <!-- Navigation Links -->
-                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-700">
                     <a href="#features" class="hover:text-sky-600 transition">Features</a>
-                    <a href="#live-map" class="hover:text-sky-600 transition flex items-center gap-1.5">
-                        <span>Live Radar Map</span>
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    </a>
-                    <a href="#api" class="hover:text-sky-600 transition">API & Docs</a>
-                    <a href="#about" class="hover:text-sky-600 transition">About Platform</a>
+                    <a href="#features" class="hover:text-sky-600 transition">Solutions</a>
+                    <a href="{{ url('/docs/API.md') }}" target="_blank" class="hover:text-sky-600 transition">API &amp; Docs</a>
+                    <a href="#about" class="hover:text-sky-600 transition">About Us</a>
                 </nav>
 
                 <!-- Auth Actions -->
@@ -95,16 +92,16 @@
                     <!-- Left Hero Content -->
                     <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                         
-                        <!-- Project Badge (Omit 'UAS' per instruction) -->
-                        <div class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-sky-100/80 text-sky-800 border border-sky-200 shadow-sm">
+                        <!-- Project Badge -->
+                        <div class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-[#F5F3FF] text-[#7C3AED] border border-[#DDD6FE] shadow-sm">
                             <span class="mr-1.5">🎉</span>
-                            <span>Final Project &bull; Web Programming 2</span>
+                            <span>FINAL PROJECT &bull; WEB PROGRAMMING 2</span>
                         </div>
 
                         <!-- Main Headline -->
-                        <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-black text-[#0B1B3D] tracking-tight leading-[1.15]">
+                        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black text-[#0B1B3D] tracking-tight leading-[1.12]">
                             Global Shipment Visibility<br class="hidden sm:inline" />
-                            <span class="text-[#0052CC]">& Tracking Platform</span>
+                            <span class="text-[#0052CC]">&amp; Tracking Platform</span>
                         </h1>
 
                         <!-- Subtitle -->
@@ -114,23 +111,19 @@
 
                         <!-- Track Your Shipment Card -->
                         <div class="bg-white p-5 sm:p-6 rounded-2xl shadow-xl shadow-sky-900/5 border border-sky-100 max-w-xl mx-auto lg:mx-0 text-left">
-                            <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-3 flex items-center">
-                                <span>Track Your Shipment</span>
+                            <h2 class="text-sm sm:text-base font-bold text-[#0B1B3D] mb-3">
+                                Track Your Shipment
                             </h2>
                             <form action="{{ route('shipments.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
                                 <div class="relative flex-1">
-                                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                                    </div>
                                     <input type="text"
-                                           name="keyword"
+                                           name="search"
                                            placeholder="Enter Shipment or Reference Number (e.g., TRK-884920)"
-                                           class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3FF] focus:border-transparent transition text-slate-800 placeholder-slate-400">
+                                           class="w-full px-4 py-2.5 text-xs sm:text-sm bg-white border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00A3FF] focus:border-transparent transition text-slate-800 placeholder-slate-400">
                                 </div>
                                 <button type="submit"
-                                        class="inline-flex items-center justify-center px-5 py-2.5 bg-[#00A3FF] hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md shadow-sky-400/25 transition shrink-0 transform hover:-translate-y-0.5">
-                                    <span>Track Cargo</span>
-                                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                                        class="inline-flex items-center justify-center px-6 py-2.5 bg-[#00A3FF] hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md shadow-sky-400/25 transition shrink-0 transform hover:-translate-y-0.5">
+                                    <span>Track Cargo &rarr;</span>
                                 </button>
                             </form>
                         </div>
