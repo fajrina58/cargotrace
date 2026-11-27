@@ -1,10 +1,12 @@
 # CargoTrace — Global Shipment Visibility & Tracking Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-cargotrace--production.up.railway.app-087BFA?style=for-the-badge&logo=railway&logoColor=white)](https://cargotrace-production-2b209481.up.railway.app)
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
 [![Tests](https://img.shields.io/badge/PHPUnit-99%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
+> 🌐 **Live Production Website:** [https://cargotrace-production-2b209481.up.railway.app](https://cargotrace-production-2b209481.up.railway.app)  
 > **Antigravity Final Project (UAS) — Web Programming 2**  
 > Build a software portfolio project—not just a CRUD website.
 
