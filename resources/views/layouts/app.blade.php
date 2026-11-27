@@ -8,14 +8,15 @@
         <title>{{ config('app.name', 'Laravel') }}</title>
         <link rel="icon" type="image/png" href="{{ asset('images/logo-icon.png') }}">
 
-        <!-- Fonts -->
+        <!-- Fonts: Plus Jakarta Sans -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
+        <link rel="icon" type="image/png" href="{{ asset('images/cargotrace-logo-clean.png') }}">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased text-slate-800">
+    <body class="font-sans antialiased text-slate-800" style="font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;">
         <div class="min-h-screen relative ocean-theme-bg">
             <!-- Ocean Waves Topographic Layer (Color: #CBE4F0, Opacity: 0.40) -->
             <div class="ocean-waves-overlay" style="background-image: url('{{ asset('images/ocean-waves-pattern.svg') }}');" aria-hidden="true"></div>

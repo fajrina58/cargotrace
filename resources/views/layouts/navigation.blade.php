@@ -6,8 +6,8 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                        <img src="{{ asset('images/logo-icon.png') }}" alt="CargoTrace Logo" class="w-8 h-8 object-contain drop-shadow">
-                        <span class="text-xl font-extrabold tracking-tight text-white">Cargo<span class="text-[#38BDF8]">Trace</span></span>
+                        <img src="{{ asset('images/cargotrace-logo-clean.png') }}" alt="CargoTrace Logo" class="w-8 h-8 object-contain drop-shadow">
+                        <span class="text-xl font-extrabold tracking-tight text-white">Cargo<span class="text-[#009EFF]">Trace</span></span>
                     </a>
                 </div>
 
