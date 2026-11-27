@@ -501,7 +501,15 @@
                 const dashMap = L.map('dashboard-map', {
                     scrollWheelZoom: true,
                     zoomControl: true,
-                    attributionControl: false
+                    attributionControl: false,
+                    minZoom: 2,
+                    maxZoom: 20,
+                    maxBounds: [
+                        [-85, -200],
+                        [85, 200]
+                    ],
+                    maxBoundsViscosity: 1.0,
+                    worldCopyJump: true
                 }).setView([20.0, 70.0], 2);
 
                 // Google Maps Roadmap Layer

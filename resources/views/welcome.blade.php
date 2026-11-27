@@ -325,7 +325,15 @@
                 // Center view around Indian Ocean / Maritime Silk Route
                 const map = L.map('homepage-map', {
                     scrollWheelZoom: true,
-                    zoomControl: true
+                    zoomControl: true,
+                    minZoom: 2,
+                    maxZoom: 20,
+                    maxBounds: [
+                        [-85, -200],
+                        [85, 200]
+                    ],
+                    maxBoundsViscosity: 1.0,
+                    worldCopyJump: true
                 }).setView([15.0, 75.0], 3);
 
                 // Google Maps Roadmap Layer (Full city and street visibility)

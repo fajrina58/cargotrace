@@ -713,8 +713,16 @@
 
             const map = L.map('cargotrace-map', {
                 scrollWheelZoom: true,
-                zoomControl: true
-            }).setView([initialLat, initialLon], initialZoom);
+                zoomControl: true,
+                minZoom: 2,
+                maxZoom: 20,
+                maxBounds: [
+                    [-85, -200],
+                    [85, 200]
+                ],
+                maxBoundsViscosity: 1.0,
+                worldCopyJump: true
+            }).setView([initialLat, initialLon], Math.max(initialZoom, 3));
 
             // Google Maps Roadmap Layer
             const googleRoadmap = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
