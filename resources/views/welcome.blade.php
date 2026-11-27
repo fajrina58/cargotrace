@@ -10,9 +10,9 @@
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="{{ asset('images/cargotrace-logo-clean.png') }}">
 
-        <!-- Fonts -->
+        <!-- Fonts: Plus Jakarta Sans (Modern SaaS Typography) -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700,800" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800" rel="stylesheet" />
 
         <!-- Leaflet Assets (Slide 09) -->
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -25,7 +25,7 @@
 
         <style>
             body {
-                font-family: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+                font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             }
             .leaflet-popup-content-wrapper {
                 border-radius: 16px;
@@ -33,16 +33,11 @@
             }
         </style>
     </head>
-    <body class="bg-gradient-to-b from-[#D8E9FD] via-[#EAF3FC] to-[#F4F9FF] min-h-screen text-slate-800 antialiased flex flex-col justify-between selection:bg-[#087BFA] selection:text-white relative overflow-x-hidden">
-
-        <!-- Decorative Floating Glowing Elements & Cloud Shapes (Prompt Section 6) -->
-        <div class="absolute -top-20 -left-20 w-[420px] h-[420px] bg-white/70 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
-        <div class="absolute top-1/4 right-0 w-[550px] h-[550px] bg-[#009EFF]/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow" aria-hidden="true"></div>
-        <div class="absolute top-2/3 left-1/4 w-80 h-80 bg-[#32C5E8]/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+    <body class="bg-gradient-to-b from-[#D8EBFD] via-[#EBF4FD] to-[#F4F9FF] min-h-screen text-slate-800 antialiased flex flex-col justify-between selection:bg-[#087BFA] selection:text-white relative overflow-x-hidden">
 
         <!-- Top Header & Floating Capsule Navigation Bar -->
-        <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-2 sticky top-0 z-50">
-            <div class="bg-white/80 backdrop-blur-xl rounded-full px-5 sm:px-7 py-3 border border-white/90 shadow-[0_12px_30px_-8px_rgba(8,123,250,0.1)] flex items-center justify-between transition-all duration-300">
+        <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 sticky top-0 z-50">
+            <div class="bg-white/85 backdrop-blur-xl rounded-full px-5 sm:px-7 py-3 border border-white/90 shadow-[0_10px_30px_-5px_rgba(8,123,250,0.1)] flex items-center justify-between transition-all duration-300">
                 
                 <!-- Left Brand & Navigation Links -->
                 <div class="flex items-center">
@@ -74,7 +69,7 @@
 
                     @if (Route::has('login'))
                         @auth
-                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(8,123,250,0.35)] hover:shadow-[0_8px_25px_rgba(8,123,250,0.45)] transition transform hover:-translate-y-0.5">
+                            <a href="{{ url('/dashboard') }}" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(8,123,250,0.35)] hover:shadow-[0_8px_25px_rgba(8,123,250,0.45)] transition transform hover:-translate-y-0.5">
                                 <span>Dashboard &rarr;</span>
                             </a>
                         @else
@@ -83,7 +78,7 @@
                             </a>
 
                             @if (Route::has('register'))
-                                <a href="{{ route('register') }}" class="inline-flex items-center gap-1.5 px-6 py-2 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(8,123,250,0.35)] hover:shadow-[0_8px_25px_rgba(8,123,250,0.45)] transition transform hover:-translate-y-0.5">
+                                <a href="{{ route('register') }}" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white font-bold text-xs sm:text-sm shadow-[0_6px_20px_rgba(8,123,250,0.35)] hover:shadow-[0_8px_25px_rgba(8,123,250,0.45)] transition transform hover:-translate-y-0.5">
                                     <span>Register &rarr;</span>
                                 </a>
                             @endif
@@ -95,11 +90,11 @@
 
         <!-- Hero Section -->
         <main class="flex-grow relative z-10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 lg:pt-8 lg:pb-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-6 lg:pt-6 lg:pb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     
-                    <!-- Left Hero Content -->
-                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left z-10">
+                    <!-- Left Hero Content (lg:col-span-7) -->
+                    <div class="lg:col-span-7 space-y-5 text-center lg:text-left z-10">
                         
                         <!-- Project Badge -->
                         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-[#EAF5FF] text-[#087BFA] border border-[#BAE6FD] shadow-sm">
@@ -108,28 +103,28 @@
                         </div>
 
                         <!-- Main Headline -->
-                        <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-black text-[#10234D] tracking-tight leading-[1.12]">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[54px] font-extrabold text-[#10234D] tracking-tight leading-[1.12]">
                             Global Shipment Visibility<br class="hidden sm:inline" />
-                            &amp; <span class="relative inline-block text-[#087BFA]">Tracking</span> Platform
+                            &amp; <span class="text-[#087BFA]">Tracking</span> Platform
                         </h1>
 
                         <!-- Subtitle -->
-                        <p class="text-base sm:text-lg text-slate-600 max-w-lg leading-relaxed font-normal mx-auto lg:mx-0">
+                        <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-lg leading-relaxed font-normal mx-auto lg:mx-0">
                             The modern software platform to track global shipments, view route timelines, and manage exceptions in real-time.
                         </p>
 
                         <!-- Long Capsule Search Bar -->
-                        <div class="pt-2 max-w-xl mx-auto lg:mx-0">
-                            <form action="{{ route('shipments.index') }}" method="GET" class="w-full bg-white/95 backdrop-blur-md rounded-full shadow-[0_12px_35px_-8px_rgba(8,123,250,0.18)] border border-white p-1.5 flex items-center transition hover:shadow-[0_18px_40px_-5px_rgba(8,123,250,0.25)]">
-                                <div class="pl-4 pr-2 text-slate-400 flex items-center">
+                        <div class="pt-1 w-full max-w-xl mx-auto lg:mx-0">
+                            <form action="{{ route('shipments.index') }}" method="GET" class="w-full bg-white rounded-full shadow-[0_8px_25px_rgba(8,123,250,0.12)] border border-white/90 p-1.5 flex items-center transition hover:shadow-[0_12px_32px_rgba(8,123,250,0.18)]">
+                                <div class="pl-3.5 pr-1.5 text-slate-400 shrink-0">
                                     <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                                 </div>
                                 <input type="text"
                                        name="search"
                                        placeholder="Enter Shipment or Reference Number (e.g., TRK-123456)"
-                                       class="w-full bg-transparent border-none focus:outline-none focus:ring-0 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium py-2">
+                                       class="flex-1 min-w-0 bg-transparent border-none focus:outline-none focus:ring-0 text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium py-2 sm:py-2.5 px-2">
                                 <button type="submit"
-                                        class="inline-flex items-center gap-1.5 px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] hover:from-[#076edc] hover:to-[#008be0] text-white text-xs sm:text-sm font-bold shadow-[0_8px_20px_rgba(8,123,250,0.3)] transition shrink-0 transform hover:scale-[1.02]">
+                                        class="inline-flex items-center gap-1.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] hover:from-[#076edc] hover:to-[#008be0] text-white text-xs sm:text-sm font-bold shadow-[0_4px_16px_rgba(8,123,250,0.35)] hover:shadow-[0_6px_20px_rgba(8,123,250,0.45)] transition shrink-0 whitespace-nowrap transform hover:scale-[1.02]">
                                     <svg class="w-4 h-4 transform -rotate-45" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
                                     <span>Track Cargo &rarr;</span>
                                 </button>
@@ -137,7 +132,7 @@
                         </div>
 
                         <!-- 3 Trust / Feature Badges -->
-                        <div class="flex items-center justify-center lg:justify-start flex-wrap gap-4 text-xs font-semibold text-slate-700 pt-1">
+                        <div class="flex items-center justify-center lg:justify-start flex-wrap gap-3 sm:gap-4 text-xs font-semibold text-slate-700 pt-1">
                             <span class="flex items-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 text-[#087BFA]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
                                 Real-Time Updates
@@ -155,96 +150,94 @@
                         </div>
                     </div>
 
-                    <!-- Right Hero Visual (3D Soft Illustration) -->
-                    <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                        <div class="relative w-full max-w-xl lg:max-w-none">
-                            <!-- Soft Glow Aura behind 3D artwork -->
-                            <div class="absolute inset-0 bg-gradient-to-tr from-[#32C5E8]/30 via-[#087BFA]/25 to-transparent rounded-full blur-3xl transform scale-105 pointer-events-none animate-pulse-glow"></div>
+                    <!-- Right Hero Visual: 100% Sharp & Complete 3D Illustration (lg:col-span-5) -->
+                    <div class="lg:col-span-5 flex justify-center lg:justify-end relative">
+                        <div class="w-full max-w-lg lg:max-w-none">
                             <img src="{{ asset('images/hero-cargotrace-3d.png') }}"
                                  alt="CargoTrace 3D Logistics Visualization"
-                                 class="relative w-full h-auto object-contain drop-shadow-[0_15px_30px_rgba(8,123,250,0.18)] animate-float-slow">
+                                 class="w-full h-auto object-contain select-none pointer-events-none drop-shadow-[0_12px_24px_rgba(8,123,250,0.12)]">
                         </div>
                     </div>
                 </div>
 
-                <!-- 4 Bottom Feature Cards Grid (Prompt Section 5) -->
-                <div id="features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 pt-10 sm:pt-14 relative z-10">
+                <!-- 4 Bottom Feature Cards Grid (Prompt Section 6) -->
+                <div id="features" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mt-6 sm:mt-8 relative z-10">
                     
                     <!-- Card 1: Live Radar Map -->
-                    <a href="#live-map" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#087BFA] group-hover:scale-110 transition-transform duration-300">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+                    <a href="#live-map" class="bg-white/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1 hover:shadow-[0_14px_30px_-5px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#087BFA] group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
                             </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Live Radar Map</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Monitor shipments in real-time across the globe.</p>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors leading-snug truncate">Live Radar Map</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-1">Monitor shipments in real-time across the globe.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#087BFA] shrink-0 ml-2 group-hover:bg-[#087BFA] group-hover:text-white transition-all duration-300 shadow-sm">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#087BFA] shrink-0 ml-2 group-hover:bg-[#087BFA] group-hover:text-white transition-all duration-300 shadow-sm">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                     <!-- Card 2: Track Timeline -->
-                    <a href="{{ route('shipments.index') }}" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#009EFF] group-hover:scale-110 transition-transform duration-300">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" stroke-width="2"/><circle cx="18" cy="6" r="3" stroke-width="2"/><circle cx="18" cy="18" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg>
+                    <a href="{{ route('shipments.index') }}" class="bg-white/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1 hover:shadow-[0_14px_30px_-5px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#009EFF] group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3" stroke-width="2"/><circle cx="18" cy="6" r="3" stroke-width="2"/><circle cx="18" cy="18" r="3" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg>
                             </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Track Timeline</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">View detailed shipment progress and history.</p>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors leading-snug truncate">Track Timeline</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-1">View detailed shipment progress and history.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#009EFF] shrink-0 ml-2 group-hover:bg-[#009EFF] group-hover:text-white transition-all duration-300 shadow-sm">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#009EFF] shrink-0 ml-2 group-hover:bg-[#009EFF] group-hover:text-white transition-all duration-300 shadow-sm">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                     <!-- Card 3: Exception Alerts -->
-                    <a href="{{ route('shipments.index') }}" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#087BFA] group-hover:scale-110 transition-transform duration-300">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                    <a href="{{ route('shipments.index') }}" class="bg-white/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1 hover:shadow-[0_14px_30px_-5px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#087BFA] group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
                             </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Exception Alerts</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Get notified of any shipment issues.</p>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors leading-snug truncate">Exception Alerts</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-1">Get notified of any shipment issues.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#087BFA] shrink-0 ml-2 group-hover:bg-[#087BFA] group-hover:text-white transition-all duration-300 shadow-sm">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#087BFA] shrink-0 ml-2 group-hover:bg-[#087BFA] group-hover:text-white transition-all duration-300 shadow-sm">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                     <!-- Card 4: Powerful API -->
-                    <a href="{{ url('/docs/API.md') }}" target="_blank" class="bg-white/90 backdrop-blur-md p-4 sm:p-5 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-8px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
-                        <div class="flex items-center space-x-3.5">
-                            <div class="w-12 h-12 rounded-2xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#009EFF] group-hover:scale-110 transition-transform duration-300">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                    <a href="{{ url('/docs/API.md') }}" target="_blank" class="bg-white/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl shadow-[0_8px_25px_-5px_rgba(8,123,250,0.08)] border border-white hover:border-[#009EFF]/40 hover:-translate-y-1 hover:shadow-[0_14px_30px_-5px_rgba(8,123,250,0.18)] transition-all duration-300 flex items-center justify-between group">
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl bg-[#EAF5FF] border border-sky-100 flex items-center justify-center shrink-0 text-[#009EFF] group-hover:scale-105 transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                             </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors">Powerful API</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Integrate with your system with ease.</p>
+                            <div class="min-w-0">
+                                <h3 class="text-xs sm:text-sm font-bold text-[#10234D] group-hover:text-[#087BFA] transition-colors leading-snug truncate">Powerful API</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug line-clamp-1">Integrate with your system with ease.</p>
                             </div>
                         </div>
-                        <div class="w-7 h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#009EFF] shrink-0 ml-2 group-hover:bg-[#009EFF] group-hover:text-white transition-all duration-300 shadow-sm">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                        <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#EAF5FF] border border-sky-100 flex items-center justify-center text-[#009EFF] shrink-0 ml-2 group-hover:bg-[#009EFF] group-hover:text-white transition-all duration-300 shadow-sm">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
                         </div>
                     </a>
 
                 </div>
 
-                <!-- Flowing Organic Decorative Waves (Prompt Section 6) -->
-                <div class="w-full mt-10 overflow-hidden pointer-events-none -mb-6">
-                    <img src="{{ asset('images/decorative-waves.svg') }}" alt="Wave ornament" class="w-full h-auto max-h-24 object-cover object-top opacity-80">
+                <!-- Flowing Organic Decorative Waves (Prompt Section 7) -->
+                <div class="w-full mt-6 sm:mt-8 overflow-hidden pointer-events-none -mb-4">
+                    <img src="{{ asset('images/decorative-waves.svg') }}" alt="Wave ornament" class="w-full h-auto max-h-20 object-cover object-top opacity-70">
                 </div>
 
                 <!-- ════════════════════════════════════════════════════════════════ -->
                 <!-- LIVE GLOBAL CARGO FLEET & INTERACTIVE ROUTE MAP (Slide 09) -->
                 <!-- ════════════════════════════════════════════════════════════════ -->
-                <section id="live-map" class="mt-14 pt-4">
+                <section id="live-map" class="mt-12 pt-4">
                     <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sky-100 shadow-xl shadow-sky-900/5">
                         
                         <!-- Map Header -->
@@ -287,7 +280,7 @@
                                     <span class="w-3.5 h-3.5 rounded-full bg-[#10b981] border-2 border-white inline-block shadow-sm"></span> Origin Hub (Jakarta)
                                 </span>
                                 <span class="flex items-center gap-1.5 font-medium">
-                                    <span class="w-3.5 h-3.5 rounded-full bg-[#00A3FF] border-2 border-white inline-block shadow-sm"></span> In-Transit Vessel
+                                    <span class="w-3.5 h-3.5 rounded-full bg-[#087BFA] border-2 border-white inline-block shadow-sm"></span> In-Transit Vessel
                                 </span>
                                 <span class="flex items-center gap-1.5 font-medium">
                                     <span class="w-3.5 h-3.5 rounded-full bg-[#8b5cf6] border-2 border-white inline-block shadow-sm"></span> Destination Port (Rotterdam/LA)
@@ -360,7 +353,7 @@
                         country: "Singapore",
                         coords: [1.2644, 103.8222],
                         type: "transshipment",
-                        color: "#00A3FF",
+                        color: "#087BFA",
                         role: "Global Transshipment Gateway"
                     },
                     {
