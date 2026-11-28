@@ -239,7 +239,23 @@ Example Login Response (`200 OK`):
 
 ---
 
-## 8. License & Attribution
+## 8. Known Limitations & Future Work
+
+### Known Limitations
+- **Synthetic Operations Data:** Shipments, carrier routes, and tracking checkpoints are seeded/operator-entered rather than connected to live carrier EDI/AIS transponders.
+- **Weather Context Only:** Live Open-Meteo weather data provides operational context at hub coordinates and does not automatically trigger delay calculations or ML predictions.
+- **Local Queue/Email:** Notifications are stored in-app in the database; external SMTP email dispatch depends on production mail credentials.
+
+### Future Work
+- Real-time AIS vessel / GPS hardware webhook integration for automated checkpoint ingestion.
+- Automated PDF Bill of Lading & manifest export.
+- Multi-currency freight billing and SLA analytics.
+
+---
+
+## 9. License & Attribution
 
 - Built as an academic portfolio project for Web Programming 2 (UAS).
-- Framework and third-party libraries: Laravel (MIT), Tailwind CSS (MIT), Laravel Sanctum (MIT), PHPUnit (BSD-3-Clause).
+- **Frameworks & Libraries:** Laravel 12 (MIT), Laravel Breeze (MIT), Laravel Sanctum (MIT), Tailwind CSS (MIT), Vite (MIT), PHPUnit (BSD-3-Clause), Leaflet.js (BSD-2-Clause).
+- **External Data & Map Providers:** OpenStreetMap / Google Maps tile layers, Open-Meteo Weather API, and Nominatim Geocoding API.
+- **Deployment:** Hosted on [Railway](https://railway.com) (`https://cargotrace-production-2b209481.up.railway.app`).
