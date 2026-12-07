@@ -47,9 +47,18 @@
                 </div>
             </div>
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                <span class="me-3 px-2.5 py-1 text-xs font-bold rounded-md uppercase tracking-wider
+            <!-- Settings Dropdown & Language Switcher -->
+            <div class="hidden sm:flex sm:items-center sm:ms-6 gap-2.5">
+                <div class="inline-flex items-center rounded-md bg-[#0F2438] border border-slate-700/60 p-0.5 text-[11px] font-bold">
+                    <a href="{{ route('locale.switch', 'id') }}" class="px-2 py-0.5 rounded {{ app()->getLocale() === 'id' ? 'bg-[#087BFA] text-white shadow-sm' : 'text-slate-300 hover:text-white' }} transition">
+                        ID
+                    </a>
+                    <a href="{{ route('locale.switch', 'en') }}" class="px-2 py-0.5 rounded {{ app()->getLocale() === 'en' ? 'bg-[#087BFA] text-white shadow-sm' : 'text-slate-300 hover:text-white' }} transition">
+                        EN
+                    </a>
+                </div>
+
+                <span class="px-2.5 py-1 text-xs font-bold rounded-md uppercase tracking-wider
                     @if(Auth::user()->isAdmin()) bg-cyan-950/80 text-cyan-300 border border-cyan-800/80
                     @elseif(Auth::user()->isOperator()) bg-sky-950/80 text-sky-300 border border-sky-800/80
                     @else bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 @endif">
@@ -127,9 +136,15 @@
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }} ({{ Auth::user()->role->value }})</div>
+            <div class="px-4 flex items-center justify-between">
+                <div>
+                    <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }} ({{ Auth::user()->role->value }})</div>
+                </div>
+                <div class="inline-flex items-center rounded-md bg-slate-800 p-0.5 text-[11px] font-bold">
+                    <a href="{{ route('locale.switch', 'id') }}" class="px-2 py-0.5 rounded {{ app()->getLocale() === 'id' ? 'bg-[#087BFA] text-white' : 'text-slate-300' }}">ID</a>
+                    <a href="{{ route('locale.switch', 'en') }}" class="px-2 py-0.5 rounded {{ app()->getLocale() === 'en' ? 'bg-[#087BFA] text-white' : 'text-slate-300' }}">EN</a>
+                </div>
             </div>
 
             <div class="mt-3 space-y-1">

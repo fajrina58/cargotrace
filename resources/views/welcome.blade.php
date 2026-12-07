@@ -3,7 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+        @production
+            <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+        @endproduction
         <meta name="description" content="CargoTrace — Global Shipment Visibility & Tracking Platform. Monitor end-to-end cargo milestones, route timelines, and real-time operational exceptions.">
 
         <title>CargoTrace • Global Shipment Visibility & Tracking Platform</title>

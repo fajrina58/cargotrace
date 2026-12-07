@@ -17,7 +17,7 @@
                         </span>
                         <input type="text"
                                name="search"
-                               placeholder="Search shipment, reference number..."
+                               placeholder="{{ __('Search shipment, reference number...') }}"
                                class="w-full pl-10 pr-4 py-2 bg-white/90 backdrop-blur-md rounded-full text-xs sm:text-sm text-slate-800 placeholder-slate-400 border border-white/80 shadow-[0_4px_16px_rgba(8,123,250,0.06)] focus:outline-none focus:ring-2 focus:ring-[#087BFA]/20 focus:border-[#087BFA]">
                     </form>
                 </div>
@@ -56,19 +56,19 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                 <div>
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-[#10234D] tracking-tight">
-                        Welcome back, {{ explode(' ', Auth::user()->name)[0] }}! <span class="inline-block animate-wave">&#128075;</span>
+                        {{ __('Welcome back') }}, {{ explode(' ', Auth::user()->name)[0] }}! <span class="inline-block animate-wave">&#128075;</span>
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
-                        {{ Auth::user()->isCustomer() ? "Here's an overview of your active shipments today." : "Here's an overview of your global logistics operations today." }}
+                        {{ Auth::user()->isCustomer() ? __("Here's an overview of your active shipments today.") : __("Here's an overview of your global logistics operations today.") }}
                     </p>
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/80 backdrop-blur-md text-emerald-700 border border-emerald-200/80 shadow-sm">
                         <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Last updated: {{ now()->format('d M Y &bull; H:i') }}</span>
+                        <span>{{ __('Last updated') }}: {{ now()->format('d M Y &bull; H:i') }}</span>
                     </span>
                     <a href="{{ route('shipments.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#087BFA] to-[#009EFF] text-white text-xs font-bold shadow-[0_4px_14px_rgba(8,123,250,0.35)] hover:shadow-[0_6px_20px_rgba(8,123,250,0.45)] hover:-translate-y-0.5 transition">
-                        <span>View All Shipments &rarr;</span>
+                        <span>{{ __('View All Shipments') }} &rarr;</span>
                     </a>
                 </div>
             </div>
@@ -88,7 +88,7 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <span class="text-xs font-semibold text-slate-500">Total Shipments</span>
+                            <span class="text-xs font-semibold text-slate-500">{{ __('Total Shipments') }}</span>
                             <div class="text-2xl font-black text-[#10234D] mt-0.5">{{ number_format($metrics['total_shipments']) }}</div>
                         </div>
                     </div>
@@ -110,7 +110,7 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <span class="text-xs font-semibold text-slate-500">In Transit</span>
+                            <span class="text-xs font-semibold text-slate-500">{{ __('In Transit') }}</span>
                             <div class="text-2xl font-black text-[#009EFF] mt-0.5">{{ number_format($metrics['in_transit']) }}</div>
                         </div>
                     </div>
@@ -132,7 +132,7 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <span class="text-xs font-semibold text-slate-500">Delivered</span>
+                            <span class="text-xs font-semibold text-slate-500">{{ __('Delivered') }}</span>
                             <div class="text-2xl font-black text-[#26C6A0] mt-0.5">{{ number_format($metrics['delivered']) }}</div>
                         </div>
                     </div>
@@ -154,7 +154,7 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <span class="text-xs font-semibold text-slate-500">Delayed</span>
+                            <span class="text-xs font-semibold text-slate-500">{{ __('Delayed') }}</span>
                             <div class="text-2xl font-black text-rose-600 mt-0.5">{{ number_format($metrics['delayed']) }}</div>
                         </div>
                     </div>
@@ -176,7 +176,7 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <span class="text-xs font-semibold text-slate-500">Open Incidents</span>
+                            <span class="text-xs font-semibold text-slate-500">{{ __('Open Incidents') }}</span>
                             <div class="text-2xl font-black text-amber-600 mt-0.5">{{ number_format($metrics['open_exceptions']) }}</div>
                         </div>
                     </div>
@@ -199,20 +199,20 @@
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-extrabold text-[#10234D]">Operational Performance</h3>
-                                <p class="text-[11px] text-slate-400">Aggregated delivery &amp; delay trends</p>
+                                <h3 class="text-sm font-extrabold text-[#10234D]">{{ __('Operational Performance') }}</h3>
+                                <p class="text-[11px] text-slate-400">{{ __('Aggregated delivery & delay trends') }}</p>
                             </div>
                         </div>
 
                         <!-- Timeframe & Chart Legend -->
                         <div class="flex items-center gap-4 text-xs">
                             <div class="hidden sm:flex items-center gap-3 text-[11px] font-semibold text-slate-600">
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#087BFA]"></span> Delivered</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#32C5E8]"></span> In Transit</span>
-                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span> Delayed</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#087BFA]"></span> {{ __('Delivered') }}</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#32C5E8]"></span> {{ __('In Transit') }}</span>
+                                <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span> {{ __('Delayed') }}</span>
                             </div>
                             <span class="px-2.5 py-1 text-[11px] font-semibold bg-slate-100 text-slate-600 rounded-lg border border-slate-200">
-                                Last 30 Days &or;
+                                {{ __('Last 30 Days') }} &or;
                             </span>
                         </div>
                     </div>
@@ -225,19 +225,19 @@
                     <!-- KPI Rate Summary Mini-Footer -->
                     <div class="grid grid-cols-4 gap-2 pt-3 mt-2 border-t border-slate-100 text-center">
                         <div>
-                            <div class="text-[10px] text-slate-400">On-Time Rate</div>
+                            <div class="text-[10px] text-slate-400">{{ __('On-Time Rate') }}</div>
                             <div class="text-xs font-bold text-emerald-600">{{ $metrics['on_time_delivery_rate'] }}%</div>
                         </div>
                         <div>
-                            <div class="text-[10px] text-slate-400">Delay Rate</div>
+                            <div class="text-[10px] text-slate-400">{{ __('Delay Rate') }}</div>
                             <div class="text-xs font-bold text-rose-600">{{ $metrics['delay_rate'] }}%</div>
                         </div>
                         <div>
-                            <div class="text-[10px] text-slate-400">Avg Delay</div>
+                            <div class="text-[10px] text-slate-400">{{ __('Avg Delay') }}</div>
                             <div class="text-xs font-bold text-indigo-600">{{ $metrics['avg_delay_hours'] }}h</div>
                         </div>
                         <div>
-                            <div class="text-[10px] text-slate-400">Exceptions</div>
+                            <div class="text-[10px] text-slate-400">{{ __('Exceptions') }}</div>
                             <div class="text-xs font-bold text-amber-600">{{ $metrics['exception_rate'] }}%</div>
                         </div>
                     </div>
@@ -251,12 +251,12 @@
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-extrabold text-[#10234D]">Global Fleet Map</h3>
-                                <p class="text-[11px] text-slate-400">Active vessel telemetry</p>
+                                <h3 class="text-sm font-extrabold text-[#10234D]">{{ __('Global Fleet Map') }}</h3>
+                                <p class="text-[11px] text-slate-400">{{ __('Active vessel telemetry') }}</p>
                             </div>
                         </div>
                         <a href="{{ route('shipments.index') }}" class="text-xs font-bold text-[#087BFA] hover:underline flex items-center gap-1">
-                            <span>View Details &rarr;</span>
+                            <span>{{ __('View Details') }} &rarr;</span>
                         </a>
                     </div>
 
@@ -272,9 +272,9 @@
                     </div>
 
                     <div class="flex items-center justify-between text-[11px] text-slate-500 mt-3 pt-2 border-t border-slate-100">
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span> Origin Hub</span>
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#087BFA]"></span> Vessel En-Route</span>
-                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#8b5cf6]"></span> Destination Berth</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#10b981]"></span> {{ __('Origin Hub') }}</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#087BFA]"></span> {{ __('Vessel En-Route') }}</span>
+                        <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#8b5cf6]"></span> {{ __('Destination Berth') }}</span>
                     </div>
                 </div>
 
@@ -290,10 +290,10 @@
                             <div class="w-8 h-8 rounded-lg bg-[#EAF5FF] text-[#087BFA] flex items-center justify-center">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                             </div>
-                            <h3 class="text-sm font-extrabold text-[#10234D]">Recent Shipments</h3>
+                            <h3 class="text-sm font-extrabold text-[#10234D]">{{ __('Recent Shipments') }}</h3>
                         </div>
                         <a href="{{ route('shipments.index') }}" class="text-xs font-bold text-[#087BFA] hover:underline flex items-center gap-1">
-                            <span>View All Shipments &rarr;</span>
+                            <span>{{ __('View All Shipments') }} &rarr;</span>
                         </a>
                     </div>
 
@@ -302,13 +302,13 @@
                         <table class="w-full text-left text-xs text-slate-600">
                             <thead>
                                 <tr class="text-[11px] font-bold text-slate-400 border-b border-slate-100 uppercase tracking-wider">
-                                    <th class="pb-2.5">Shipment ID</th>
-                                    <th class="pb-2.5">Origin</th>
-                                    <th class="pb-2.5">Destination</th>
-                                    <th class="pb-2.5">Status</th>
+                                    <th class="pb-2.5">{{ __('Shipment ID') }}</th>
+                                    <th class="pb-2.5">{{ __('Origin') }}</th>
+                                    <th class="pb-2.5">{{ __('Destination') }}</th>
+                                    <th class="pb-2.5">{{ __('Status') }}</th>
                                     <th class="pb-2.5">ETA</th>
-                                    <th class="pb-2.5">Progress</th>
-                                    <th class="pb-2.5 text-right">Action</th>
+                                    <th class="pb-2.5">{{ __('Progress') }}</th>
+                                    <th class="pb-2.5 text-right">{{ __('Action') }}</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">

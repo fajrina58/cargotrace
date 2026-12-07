@@ -48,7 +48,7 @@ class ShipmentController extends Controller
         $customers = User::where('role', UserRole::CUSTOMER)->orderBy('name')->get();
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
         $locations = Location::where('is_active', true)->orderBy('name')->get();
-        $delaySettings = DelaySetting::where('is_active', true)->get();
+        $delaySettings = DelaySetting::all();
 
         return view('shipments.create', compact('customers', 'carriers', 'locations', 'delaySettings'));
     }
@@ -207,7 +207,7 @@ class ShipmentController extends Controller
         Gate::authorize('update', $shipment);
 
         $carriers = Carrier::where('is_active', true)->orderBy('name')->get();
-        $delaySettings = DelaySetting::where('is_active', true)->get();
+        $delaySettings = DelaySetting::all();
 
         return view('shipments.edit', compact('shipment', 'carriers', 'delaySettings'));
     }

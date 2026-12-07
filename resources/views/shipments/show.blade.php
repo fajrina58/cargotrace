@@ -10,26 +10,26 @@
                 </span>
                 @if ($shipment->is_delayed)
                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full border {{ $shipment->delay_severity->badgeClasses() }}">
-                        Delayed (Severity: {{ $shipment->delay_severity->value }})
+                        {{ __('Delayed') }} ({{ $shipment->delay_severity->value }})
                     </span>
                 @else
                     <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        On Schedule
+                        {{ __('On Schedule') }}
                     </span>
                 @endif
                 <span class="px-2.5 py-0.5 text-xs rounded bg-gray-100 text-gray-700 font-mono border">
-                    Rule: {{ $shipment->delaySetting?->group_name ?? 'Group A' }} ({{ $shipment->delaySetting?->delay_threshold_hours ?? 12 }}h)
+                    {{ $shipment->delaySetting?->group_name ?? 'Group A' }} ({{ $shipment->delaySetting?->delay_threshold_hours ?? 12 }}h)
                 </span>
             </div>
 
             <div class="flex items-center gap-2">
                 @can('update', $shipment)
                     <a href="{{ route('shipments.edit', $shipment) }}" class="inline-flex items-center px-3 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-50 shadow-sm">
-                        Edit Shipment
+                        {{ __('Edit Shipment') }}
                     </a>
                 @endcan
                 <a href="{{ route('shipments.index') }}" class="inline-flex items-center px-3 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 shadow-sm">
-                    &larr; Back to List
+                    &larr; {{ __('Back to List') }}
                 </a>
             </div>
         </div>
@@ -86,7 +86,7 @@
 
             <!-- 1. Interactive Lifecycle Stepper (Slide 06) -->
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-6">Shipment Lifecycle Pipeline</h3>
+                <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-6">{{ __('Shipment Lifecycle Pipeline') }}</h3>
                 @php
                     $steps = [
                         ['status' => \App\Enums\ShipmentStatus::CREATED, 'num' => 1, 'name' => 'Created'],
@@ -242,14 +242,14 @@
                         <div>
                             <h3 class="text-sm font-bold text-indigo-950 flex items-center gap-2">
                                 <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-                                Logistics Operator Action Hub
+                                {{ __('Logistics Operator Action Hub') }}
                             </h3>
-                            <p class="text-xs text-indigo-700 mt-0.5">Control lifecycle transitions, log in-transit checkpoints, or update dynamic ETA and scenario rules.</p>
+                            <p class="text-xs text-indigo-700 mt-0.5">{{ __('Control lifecycle transitions, log in-transit checkpoints, or update dynamic ETA and scenario rules.') }}</p>
                         </div>
 
                         @if ($nextStatus)
                             <div class="flex items-center gap-2">
-                                <span class="text-xs text-indigo-800 font-medium">Next permitted status:</span>
+                                <span class="text-xs text-indigo-800 font-medium">{{ __('Next permitted status:') }}</span>
                                 <span class="px-2.5 py-1 text-xs font-bold rounded bg-indigo-600 text-white shadow-sm">
                                     {{ $nextStatus->value }}
                                 </span>
@@ -262,20 +262,20 @@
                         @if ($nextStatus)
                             <div class="bg-white p-5 rounded-md border border-indigo-200/80 shadow-sm flex flex-col justify-between">
                                 <div>
-                                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">1. Advance Lifecycle</h4>
+                                    <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">{{ __('1. Advance Lifecycle') }}</h4>
                                     <form action="{{ route('shipments.transition', $shipment) }}" method="POST" class="space-y-3">
                                         @csrf
                                         <input type="hidden" name="status" value="{{ $nextStatus->value }}">
 
                                         <div>
-                                            <label class="block text-xs font-medium text-gray-700 mb-1">Target Status</label>
+                                            <label class="block text-xs font-medium text-gray-700 mb-1">{{ __('Target Status') }}</label>
                                             <div class="px-3 py-2 bg-indigo-50 text-indigo-900 font-bold text-xs rounded border border-indigo-200">
                                                 {{ $shipment->current_status->value }} &rarr; {{ $nextStatus->value }}
                                             </div>
                                         </div>
 
                                         <div>
-                                            <label for="trans_location_id" class="block text-xs font-medium text-gray-700 mb-1">Facility / Location</label>
+                                            <label for="trans_location_id" class="block text-xs font-medium text-gray-700 mb-1">{{ __('Facility / Location') }}</label>
                                             <select id="trans_location_id" name="location_id" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                                 <option value="">-- Default ({{ $nextStatus === \App\Enums\ShipmentStatus::DELIVERED ? $shipment->destination?->name : $shipment->origin?->name }}) --</option>
                                                 @foreach ($locations as $loc)
@@ -285,13 +285,13 @@
                                         </div>
 
                                         <div>
-                                            <label for="trans_description" class="block text-xs font-medium text-gray-700 mb-1">Operational Notes</label>
-                                            <input type="text" id="trans_description" name="description" placeholder="e.g. Cleared export gate and loaded." class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                                            <label for="trans_description" class="block text-xs font-medium text-gray-700 mb-1">{{ __('Operational Notes') }}</label>
+                                            <input type="text" id="trans_description" name="description" placeholder="..." class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                         </div>
 
                                         <div class="pt-2">
                                             <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded shadow uppercase tracking-wider transition">
-                                                Advance to {{ $nextStatus->value }}
+                                                {{ __('Advance to') }} {{ $nextStatus->value }}
                                             </button>
                                         </div>
                                     </form>
@@ -300,19 +300,19 @@
                         @else
                             <div class="bg-white p-5 rounded-md border border-gray-200 shadow-sm flex flex-col justify-center items-center text-center">
                                 <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg mb-2">&#10003;</div>
-                                <h4 class="text-xs font-bold text-gray-900">Shipment Fully Delivered</h4>
-                                <p class="text-[11px] text-gray-500 mt-1">Terminal lifecycle reached (<code>DELIVERED</code>).</p>
+                                <h4 class="text-xs font-bold text-gray-900">{{ __('Shipment Fully Delivered') }}</h4>
+                                <p class="text-[11px] text-gray-500 mt-1">Status final: <code>DELIVERED</code></p>
                             </div>
                         @endif
 
                         <!-- Box 2: Append In-Transit Checkpoint -->
                         <div class="bg-white p-5 rounded-md border border-indigo-200/80 shadow-sm">
-                            <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">2. Append Checkpoint</h4>
+                            <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">{{ __('2. Append Checkpoint') }}</h4>
                             <form action="{{ route('shipments.tracking.store', $shipment) }}" method="POST" class="space-y-3">
                                 @csrf
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label for="cp_event_type" class="block text-[11px] font-medium text-gray-700 mb-1">Type *</label>
+                                        <label for="cp_event_type" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Type *') }}</label>
                                         <select id="cp_event_type" name="event_type" required class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                             <option value="CHECKPOINT">CHECKPOINT</option>
                                             <option value="WAYPOINT_PASS">WAYPOINT_PASS</option>
@@ -321,35 +321,35 @@
                                         </select>
                                     </div>
                                     <div>
-                                        <label for="cp_event_time" class="block text-[11px] font-medium text-gray-700 mb-1">Time *</label>
+                                        <label for="cp_event_time" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Time *') }}</label>
                                         <input type="datetime-local" id="cp_event_time" name="event_time" required value="{{ date('Y-m-d\TH:i') }}" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label for="cp_location_name" class="block text-[11px] font-medium text-gray-700 mb-1">Location Name *</label>
-                                    <input type="text" id="cp_location_name" name="location_name" required placeholder="e.g. Strait Waypoint #2" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                                    <label for="cp_location_name" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Location Name *') }}</label>
+                                    <input type="text" id="cp_location_name" name="location_name" required placeholder="Selat Malaka / Strait Waypoint" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label for="cp_latitude" class="block text-[11px] font-medium text-gray-700 mb-1">Latitude</label>
-                                        <input type="number" step="0.0000001" id="cp_latitude" name="latitude" placeholder="e.g. 1.2902" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                                        <label for="cp_latitude" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Latitude') }}</label>
+                                        <input type="number" step="0.0000001" id="cp_latitude" name="latitude" placeholder="1.2902" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                     </div>
                                     <div>
-                                        <label for="cp_longitude" class="block text-[11px] font-medium text-gray-700 mb-1">Longitude</label>
-                                        <input type="number" step="0.0000001" id="cp_longitude" name="longitude" placeholder="e.g. 103.8519" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                                        <label for="cp_longitude" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Longitude') }}</label>
+                                        <input type="number" step="0.0000001" id="cp_longitude" name="longitude" placeholder="103.8519" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label for="cp_description" class="block text-[11px] font-medium text-gray-700 mb-1">Details</label>
-                                    <input type="text" id="cp_description" name="description" placeholder="Vessel sailing at normal speed." class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                                    <label for="cp_description" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Details') }}</label>
+                                    <input type="text" id="cp_description" name="description" placeholder="..." class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                 </div>
 
                                 <div class="pt-2">
                                     <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-2 bg-gray-800 hover:bg-gray-900 text-white font-bold text-xs rounded shadow uppercase tracking-wider transition">
-                                        Append Checkpoint
+                                        {{ __('Append Checkpoint') }}
                                     </button>
                                 </div>
                             </form>
@@ -357,33 +357,33 @@
 
                         <!-- Box 3: Update ETA & Scenario Rule (Slide 08 & Slide 23) -->
                         <div class="bg-white p-5 rounded-md border border-indigo-200/80 shadow-sm">
-                            <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">3. Update ETA & Rule Group</h4>
+                            <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">{{ __('3. Update ETA & Rule Group') }}</h4>
                             <form action="{{ route('shipments.eta.update', $shipment) }}" method="POST" class="space-y-3">
                                 @csrf
                                 <div>
-                                    <label for="eta_estimated_arrival" class="block text-[11px] font-medium text-gray-700 mb-1">Estimated Arrival (ETA) *</label>
+                                    <label for="eta_estimated_arrival" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Estimated Arrival (ETA) *') }}</label>
                                     <input type="datetime-local" id="eta_estimated_arrival" name="estimated_arrival" required value="{{ $shipment->estimated_arrival?->format('Y-m-d\TH:i') }}" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                 </div>
 
                                 <div>
-                                    <label for="eta_delay_setting_id" class="block text-[11px] font-medium text-gray-700 mb-1">Group Rule Scenario</label>
+                                    <label for="eta_delay_setting_id" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Group Rule Scenario') }}</label>
                                     <select id="eta_delay_setting_id" name="delay_setting_id" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                         @foreach ($delaySettings as $ds)
                                             <option value="{{ $ds->id }}" {{ $shipment->delay_setting_id === $ds->id ? 'selected' : '' }}>
-                                                {{ $ds->group_name }} ({{ $ds->delay_threshold_hours }}h Threshold)
+                                                {{ $ds->group_name }} ({{ $ds->delay_threshold_hours }}h)
                                             </option>
                                         @endforeach
                                     </select>
                                 </div>
 
                                 <div>
-                                    <label for="eta_reason" class="block text-[11px] font-medium text-gray-700 mb-1">Delay Cause / Operational Reason</label>
-                                    <input type="text" id="eta_reason" name="reason" placeholder="e.g. Typhoon avoidance route adjustment" class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
+                                    <label for="eta_reason" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Delay Cause / Operational Reason') }}</label>
+                                    <input type="text" id="eta_reason" name="reason" placeholder="..." class="w-full text-xs rounded border-gray-300 focus:border-indigo-500 focus:ring-indigo-500">
                                 </div>
 
                                 <div class="pt-2">
                                     <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded shadow uppercase tracking-wider transition">
-                                        Recalculate ETA & Delay
+                                        {{ __('Recalculate ETA & Delay') }}
                                     </button>
                                 </div>
                             </form>
@@ -398,17 +398,17 @@
                     <div>
                         <h3 class="text-base font-bold text-gray-900 flex items-center gap-2">
                             <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                            Operational Exceptions & Incidents (Slide 08)
+                            {{ __('Operational Exceptions & Incidents (Slide 08)') }}
                         </h3>
-                        <p class="text-xs text-gray-500">End-to-end incident tracking (OPEN &rarr; INVESTIGATING &rarr; RESOLVED) across 6 mandatory logistics exception types.</p>
+                        <p class="text-xs text-gray-500">{{ __('End-to-end incident tracking (OPEN → INVESTIGATING → RESOLVED) across 6 mandatory logistics exception types.') }}</p>
                     </div>
 
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
-                            {{ $shipment->exceptions->where('status.value', '!=', 'RESOLVED')->count() }} Open / Active
+                            {{ $shipment->exceptions->where('status.value', '!=', 'RESOLVED')->count() }} {{ __('Open / Active') }}
                         </span>
                         <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800">
-                            {{ $shipment->exceptions->where('status.value', 'RESOLVED')->count() }} Resolved
+                            {{ $shipment->exceptions->where('status.value', 'RESOLVED')->count() }} {{ __('Resolved') }}
                         </span>
                     </div>
                 </div>
@@ -467,9 +467,9 @@
                                                 @csrf
                                                 @method('PATCH')
                                                 <input type="hidden" name="status" value="RESOLVED">
-                                                <input type="text" name="resolution_notes" required placeholder="Mitigation notes..." class="text-xs py-1 px-2.5 rounded border-gray-300 focus:ring-emerald-500 focus:border-emerald-500 w-48 sm:w-64">
+                                                <input type="text" name="resolution_notes" required placeholder="Catatan penyelesaian..." class="text-xs py-1 px-2.5 rounded border-gray-300 focus:ring-emerald-500 focus:border-emerald-500 w-48 sm:w-64">
                                                 <button type="submit" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded transition shadow-sm whitespace-nowrap">
-                                                    Resolve
+                                                    {{ __('Resolve') }}
                                                 </button>
                                             </form>
                                         </div>
@@ -479,7 +479,7 @@
                         </div>
                     @empty
                         <div class="text-center py-6 text-xs text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-200">
-                            No operational exceptions registered for this shipment. All clear.
+                            {{ __('No operational exceptions registered for this shipment. All clear.') }}
                         </div>
                     @endforelse
                 </div>
@@ -487,46 +487,46 @@
                 <!-- Report New Exception Form (Operator/Admin) -->
                 @can('reportException', $shipment)
                     <div class="p-5 rounded-lg border border-gray-200 bg-gray-50/70">
-                        <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">Report New Operational Exception</h4>
+                        <h4 class="text-xs font-bold text-gray-800 uppercase tracking-wider mb-3">{{ __('Report New Operational Exception') }}</h4>
                         <form action="{{ route('shipments.exceptions.store', $shipment) }}" method="POST" class="space-y-3">
                             @csrf
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div>
-                                    <label for="ex_type" class="block text-[11px] font-medium text-gray-700 mb-1">Exception Type *</label>
+                                    <label for="ex_type" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Exception Type *') }}</label>
                                     <select id="ex_type" name="exception_type" required class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500">
-                                        <option value="CUSTOMS_HOLD">CUSTOMS_HOLD (Customs / Inspection)</option>
-                                        <option value="WEATHER_DELAY">WEATHER_DELAY (Typhoon / Storm)</option>
-                                        <option value="PORT_CONGESTION">PORT_CONGESTION (Berth Queuing)</option>
-                                        <option value="DAMAGED">DAMAGED (Cargo Damage / Spoilage)</option>
-                                        <option value="MISROUTED">MISROUTED (Wrong Hub Dispatch)</option>
-                                        <option value="DOCUMENTATION_ISSUE">DOCUMENTATION_ISSUE (Manifest / HS Mismatch)</option>
+                                        <option value="CUSTOMS_HOLD">CUSTOMS_HOLD</option>
+                                        <option value="WEATHER_DELAY">WEATHER_DELAY</option>
+                                        <option value="PORT_CONGESTION">PORT_CONGESTION</option>
+                                        <option value="DAMAGED">DAMAGED</option>
+                                        <option value="MISROUTED">MISROUTED</option>
+                                        <option value="DOCUMENTATION_ISSUE">DOCUMENTATION_ISSUE</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label for="ex_severity" class="block text-[11px] font-medium text-gray-700 mb-1">Severity Level *</label>
+                                    <label for="ex_severity" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Severity Level *') }}</label>
                                     <select id="ex_severity" name="severity" required class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500">
-                                        <option value="LOW">LOW (0 - 6 Hours Impact)</option>
-                                        <option value="MEDIUM">MEDIUM (6 - 24 Hours Impact)</option>
-                                        <option value="HIGH">HIGH (> 24 Hours Major Disruption)</option>
+                                        <option value="LOW">LOW (0 - 6h)</option>
+                                        <option value="MEDIUM">MEDIUM (6 - 24h)</option>
+                                        <option value="HIGH">HIGH (> 24h)</option>
                                     </select>
                                 </div>
                                 <div>
-                                    <label for="ex_title" class="block text-[11px] font-medium text-gray-700 mb-1">Incident Headline *</label>
-                                    <input type="text" id="ex_title" name="title" required placeholder="e.g. Customs physical inspection required" class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500">
+                                    <label for="ex_title" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Incident Headline *') }}</label>
+                                    <input type="text" id="ex_title" name="title" required placeholder="..." class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500">
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label for="ex_desc" class="block text-[11px] font-medium text-gray-700 mb-1">Detailed Description *</label>
-                                    <textarea id="ex_desc" name="description" rows="2" required placeholder="Describe the incident chronology and impact..." class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500"></textarea>
+                                    <label for="ex_desc" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Detailed Description *') }}</label>
+                                    <textarea id="ex_desc" name="description" rows="2" required placeholder="..." class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500"></textarea>
                                 </div>
                                 <div>
-                                    <label for="ex_location_name" class="block text-[11px] font-medium text-gray-700 mb-1">Incident Location Facility (Optional)</label>
-                                    <input type="text" id="ex_location_name" name="location_name" placeholder="e.g. Tanjung Priok Inspection Yard" class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500">
+                                    <label for="ex_location_name" class="block text-[11px] font-medium text-gray-700 mb-1">{{ __('Incident Location Facility (Optional)') }}</label>
+                                    <input type="text" id="ex_location_name" name="location_name" placeholder="..." class="w-full text-xs rounded border-gray-300 focus:border-red-500 focus:ring-red-500">
                                     <div class="pt-2 text-right">
                                         <button type="submit" class="inline-flex items-center px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded shadow uppercase tracking-wider transition">
-                                            Log Operational Exception
+                                            {{ __('Log Operational Exception') }}
                                         </button>
                                     </div>
                                 </div>
@@ -600,11 +600,11 @@
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
                 <div class="flex items-center justify-between mb-6 pb-3 border-b border-gray-100">
                     <div>
-                        <h3 class="text-base font-bold text-gray-900">Historical Tracking Stream</h3>
-                        <p class="text-xs text-gray-500">Strictly append-only checkpoint trail in chronological order.</p>
+                        <h3 class="text-base font-bold text-gray-900">{{ __('Historical Tracking Stream') }}</h3>
+                        <p class="text-xs text-gray-500">{{ __('Strictly append-only checkpoint trail in chronological order.') }}</p>
                     </div>
                     <span class="px-2.5 py-1 text-xs font-mono font-semibold bg-gray-100 text-gray-700 rounded-full">
-                        {{ $shipment->trackingEvents->count() }} Checkpoints
+                        {{ $shipment->trackingEvents->count() }} {{ __('Checkpoints') }}
                     </span>
                 </div>
 
@@ -656,18 +656,18 @@
 
             <!-- 7. Manifest Cargo Items Table -->
             <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
-                <h3 class="text-sm font-bold text-gray-900 mb-4">Cargo Items Manifest ({{ $shipment->items->count() }} items)</h3>
+                <h3 class="text-sm font-bold text-gray-900 mb-4">{{ __('Cargo Items Manifest') }} ({{ $shipment->items->count() }})</h3>
                 <div class="overflow-x-auto">
                     <table class="min-w-full divide-y divide-gray-200 text-xs">
                         <thead class="bg-gray-50">
                             <tr>
                                 <th class="px-4 py-2.5 text-left font-medium text-gray-500 uppercase">#</th>
-                                <th class="px-4 py-2.5 text-left font-medium text-gray-500 uppercase">Item Description</th>
+                                <th class="px-4 py-2.5 text-left font-medium text-gray-500 uppercase">{{ __('Item Description') }}</th>
                                 <th class="px-4 py-2.5 text-left font-medium text-gray-500 uppercase">SKU</th>
-                                <th class="px-4 py-2.5 text-left font-medium text-gray-500 uppercase">HS Code</th>
-                                <th class="px-4 py-2.5 text-right font-medium text-gray-500 uppercase">Quantity</th>
-                                <th class="px-4 py-2.5 text-right font-medium text-gray-500 uppercase">Weight (kg)</th>
-                                <th class="px-4 py-2.5 text-right font-medium text-gray-500 uppercase">Volume (cbm)</th>
+                                <th class="px-4 py-2.5 text-left font-medium text-gray-500 uppercase">{{ __('HS Code') }}</th>
+                                <th class="px-4 py-2.5 text-right font-medium text-gray-500 uppercase">{{ __('Quantity') }}</th>
+                                <th class="px-4 py-2.5 text-right font-medium text-gray-500 uppercase">{{ __('Weight (kg)') }}</th>
+                                <th class="px-4 py-2.5 text-right font-medium text-gray-500 uppercase">{{ __('Volume (cbm)') }}</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
