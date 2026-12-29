@@ -1,12 +1,12 @@
 # CargoTrace — Global Shipment Visibility & Tracking Platform
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-cargotrace--production.up.railway.app-087BFA?style=for-the-badge&logo=railway&logoColor=white)](https://cargotrace-production-2b209481.up.railway.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-cargotraceweb.vercel.app-087BFA?style=for-the-badge&logo=vercel&logoColor=white)](https://cargotraceweb.vercel.app)
 [![Laravel Version](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue.svg)](https://php.net)
 [![Tests](https://img.shields.io/badge/PHPUnit-99%20Passed-brightgreen.svg)]()
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-v3.x-38B2AC.svg)](https://tailwindcss.com)
 
-> 🌐 **Live Production Website:** [https://cargotrace-production-2b209481.up.railway.app](https://cargotrace-production-2b209481.up.railway.app)  
+> 🌐 **Live Production Website:** [https://cargotraceweb.vercel.app](https://cargotraceweb.vercel.app)  
 > **Antigravity Final Project (UAS) — Web Programming 2**  
 > Build a software portfolio project—not just a CRUD website.
 
@@ -258,4 +258,4 @@ Example Login Response (`200 OK`):
 - Built as an academic portfolio project for Web Programming 2 (UAS).
 - **Frameworks & Libraries:** Laravel 12 (MIT), Laravel Breeze (MIT), Laravel Sanctum (MIT), Tailwind CSS (MIT), Vite (MIT), PHPUnit (BSD-3-Clause), Leaflet.js (BSD-2-Clause).
 - **External Data & Map Providers:** OpenStreetMap / Google Maps tile layers, Open-Meteo Weather API, and Nominatim Geocoding API.
-- **Deployment:** Hosted on [Railway](https://railway.com) (`https://cargotrace-production-2b209481.up.railway.app`).
+- **Deployment:** Hosted on [Vercel](https://vercel.com) (`https://cargotraceweb.vercel.app`) with [Neon](https://neon.tech) PostgreSQL.
